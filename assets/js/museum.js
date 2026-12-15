@@ -51,27 +51,29 @@
   // Har bir zal bir nechta qidiruvdan iborat: c: — Wikimedia Commons, m: — Cleveland muzeyi.
   // QI = Commons'dagi "Quality images" (sifati tekshirilgan fotolar).
   const QI = ' incategory:Quality_images';
+  // FP = Commons'ning eng yaxshi tanlangan suratlari (Featured pictures).
+  const FP = ' incategory:Featured_pictures_on_Wikimedia_Commons';
   const HALLS = [
     { id: 'vayb', name: 'Siz uchun', group: 'Asosiy' },
     { id: 'saved', name: 'Saqlanganlar', group: 'Asosiy' },
-    { id: 'sssr', name: 'SSSR uylari', group: 'Vayb', feeds: ['c:Khrushchyovka', 'c:Soviet apartment block', 'c:панельный дом микрорайон', 'c:хрущёвка', 'c:Soviet modernism architecture', 'c:Soviet mosaic facade', 'c:microdistrict' + QI, 'c:Brezhnevka'] },
-    { id: 'atmo', name: 'Atmosferali joylar', group: 'Vayb', feeds: ['c:fog forest' + QI, 'c:misty mountains' + QI, 'c:foggy street', 'c:rainy street night', 'c:mist lake' + QI, 'c:fog bridge' + QI] },
-    { id: 'manzara', name: 'Vaybli manzaralar', group: 'Vayb', feeds: ['c:golden hour city' + QI, 'c:sunset skyline' + QI, 'c:night city panorama' + QI, 'c:city lights night' + QI, 'c:blue hour' + QI] },
-    { id: 'neon', name: 'Neon tun', group: 'Vayb', feeds: ['c:neon night street' + QI, 'c:neon signs' + QI, 'c:Shinjuku night', 'c:Hong Kong neon', 'c:night market lights' + QI] },
-    { id: 'y2k', name: 'Y2K', group: 'Vayb', feeds: ['c:iMac G3', 'c:Nokia 3310', 'c:Tamagotchi', 'c:Discman', 'c:Game Boy Color', 'c:PlayStation 1 console', 'c:translucent electronics', 'c:flip phone', 'c:CRT monitor'] },
-    { id: '80s', name: '80-lar', group: 'Vayb', feeds: ['c:Sony Walkman', 'c:compact cassette', 'c:VHS cassette', 'c:arcade cabinet', 'c:boombox', 'c:Commodore 64', 'c:Casio digital watch', 'c:neon sign retro'] },
-    { id: 'liminal', name: 'Liminal joylar', group: 'Vayb', feeds: ['c:empty corridor', 'c:empty swimming pool', 'c:abandoned shopping mall', 'c:empty parking garage', 'c:empty hallway', 'c:abandoned building interior' + QI] },
-    { id: 'metro', name: 'Metro', group: 'Vayb', feeds: ['c:Moscow Metro station' + QI, 'c:Tashkent metro station', 'c:Saint Petersburg Metro station', 'c:Kyiv Metro station', 'c:Moscow Metro station'] },
-    { id: 'toshkent', name: 'Toshkent', group: 'Vayb', feeds: ['c:Tashkent' + QI, 'c:Tashkent Soviet modernism', 'c:Tashkent night', 'c:Hotel Uzbekistan Tashkent', 'c:Chorsu Bazaar', 'c:Tashkent metro'] },
-    { id: 'mashina', name: 'Retro mashinalar', group: 'Vayb', feeds: ['c:VAZ-2106', 'c:Lada 2107', 'c:GAZ-24 Volga', 'c:Moskvitch 412', 'c:ZAZ Zaporozhets', 'c:GAZ-21 Volga'] },
-    { id: 'qish', name: 'Qishki tun', group: 'Vayb', feeds: ['c:snow night street' + QI, 'c:winter night city', 'c:snowy forest' + QI, 'c:snow street lamp'] },
-    { id: 'yaponiya', name: "Yaponiya ko'chalari", group: 'Vayb', feeds: ['c:Tokyo alley night', 'c:Kyoto street' + QI, 'c:vending machine Japan night', 'c:Osaka street night', 'c:Tokyo street' + QI] },
-    { id: 'kutubxona', name: 'Kutubxonalar', group: 'Vayb', feeds: ['c:library interior' + QI, 'c:old library reading room', 'c:library hall' + QI] },
-    { id: 'haykal', name: 'Haykallar', group: 'Vayb', feeds: ['c:marble statue' + QI, 'c:sculpture museum' + QI, 'c:marble bust' + QI, 'c:baroque sculpture' + QI] },
-    { id: 'osmon', name: 'Osmon va bulutlar', group: 'Vayb', feeds: ['c:cumulus clouds' + QI, 'c:clouds sky' + QI, 'c:sunset clouds' + QI, 'c:storm clouds' + QI] },
-    { id: 'mushuk', name: 'Mushuklar', group: 'Vayb', feeds: ['c:cat portrait' + QI, 'c:kitten' + QI, 'c:black cat' + QI, 'c:cat sleeping' + QI] },
-    { id: 'meva', name: 'Mevalar', group: 'Vayb', feeds: ['c:lemons' + QI, 'c:citrus fruit' + QI, 'c:pomegranate' + QI, 'c:cherries' + QI] },
-    { id: 'kozlar', name: "Ko'zlar", group: 'Vayb', feeds: ['c:human eye macro', 'c:eye close-up' + QI, 'c:iris eye macro'] },
+    { id: 'sssr', name: 'SSSR uylari', group: 'Vayb', feeds: ['c:Khrushchyovka', 'c:Soviet bus stop', 'c:Soviet mosaic', 'c:brutalist architecture' + QI, 'c:Plattenbau' + QI, 'c:панельный дом', 'c:Soviet modernism architecture', 'c:Soviet apartment block'] },
+    { id: 'atmo', name: 'Atmosferali joylar', group: 'Vayb', feeds: ['c:fog' + FP, 'c:mist forest' + FP, 'c:fog' + QI + ' forest', 'c:rain night street', 'c:misty mountains' + FP] },
+    { id: 'manzara', name: 'Vaybli manzaralar', group: 'Vayb', feeds: ['c:night city' + FP, 'c:sunset' + FP, 'c:blue hour' + FP, 'c:skyline night' + QI, 'c:golden hour' + FP] },
+    { id: 'neon', name: 'Neon tun', group: 'Vayb', feeds: ['c:neon' + FP, 'c:neon signs' + QI, 'c:Shinjuku night', 'c:Hong Kong neon', 'c:Dotonbori night'] },
+    { id: 'y2k', name: 'Y2K', group: 'Vayb', feeds: ['c:iMac G3', 'c:Nokia 3310', 'c:Tamagotchi', 'c:Discman', 'c:Game Boy Color', 'c:PlayStation 1 console', 'c:flip phone', 'c:Motorola Razr'] },
+    { id: '80s', name: '80-lar', group: 'Vayb', feeds: ['c:Sony Walkman', 'c:compact cassette', 'c:VHS cassette', 'c:arcade cabinet', 'c:boombox', 'c:Commodore 64', 'c:Casio digital watch'] },
+    { id: 'liminal', name: 'Liminal joylar', group: 'Vayb', feeds: ['c:empty corridor', 'c:empty swimming pool', 'c:abandoned shopping mall', 'c:empty hallway', 'c:abandoned' + FP] },
+    { id: 'metro', name: 'Metro', group: 'Vayb', feeds: ['c:Moscow Metro' + FP, 'c:Moscow Metro station' + QI, 'c:Tashkent metro station', 'c:Saint Petersburg Metro station', 'c:Kyiv Metro station'] },
+    { id: 'toshkent', name: 'Toshkent', group: 'Vayb', feeds: ['c:Tashkent' + QI, 'c:Tashkent metro', 'c:Hotel Uzbekistan Tashkent', 'c:Chorsu Bazaar', 'c:Tashkent Soviet modernism'] },
+    { id: 'mashina', name: 'Retro mashinalar', group: 'Vayb', feeds: ['c:VAZ-2106', 'c:Lada 2107', 'c:GAZ-24 Volga', 'c:Moskvitch 412', 'c:GAZ-21 Volga', 'c:classic car' + FP] },
+    { id: 'qish', name: 'Qishki tun', group: 'Vayb', feeds: ['c:snow night' + FP, 'c:winter' + FP, 'c:snow street lamp', 'c:snowy forest' + QI] },
+    { id: 'yaponiya', name: "Yaponiya ko'chalari", group: 'Vayb', feeds: ['c:Tokyo night' + FP, 'c:Kyoto' + FP, 'c:Tokyo alley night', 'c:Osaka street night', 'c:Japanese street' + QI] },
+    { id: 'kutubxona', name: 'Kutubxonalar', group: 'Vayb', feeds: ['c:library' + FP, 'c:library interior' + QI, 'c:reading room' + FP] },
+    { id: 'haykal', name: 'Haykallar', group: 'Vayb', feeds: ['c:statue' + FP, 'c:marble sculpture' + FP, 'c:marble statue' + QI, 'c:bust sculpture' + QI] },
+    { id: 'osmon', name: 'Osmon va bulutlar', group: 'Vayb', feeds: ['c:clouds' + FP, 'c:cumulus' + QI, 'c:sky sunset clouds' + FP, 'c:storm' + FP] },
+    { id: 'mushuk', name: 'Mushuklar', group: 'Vayb', feeds: ['c:cat' + FP, 'c:kitten' + QI, 'c:cat portrait' + QI] },
+    { id: 'meva', name: 'Mevalar', group: 'Vayb', feeds: ['c:lemons' + QI, 'c:fruit' + FP, 'c:pomegranate' + QI, 'c:cherries' + QI] },
+    { id: 'kozlar', name: "Ko'zlar", group: 'Vayb', feeds: ['c:human eye macro', 'c:eye' + FP, 'c:iris eye macro'] },
     { id: 'klassika', name: "Barcha asarlar", group: 'Klassika', feeds: ['m:'] },
     { id: 'k-manzara', name: 'Manzara', group: 'Klassika', feeds: ['m:landscape'] },
     { id: 'k-dengiz', name: 'Dengiz', group: 'Klassika', feeds: ['m:sea'] },
@@ -204,12 +206,16 @@
   }
   // Commons fayli -> umumiy asar (muallif va litsenziya majburiy ko'rsatiladi).
   const BAD = /\b(map|karte|diagram|plan|scheme|schema|logo|flag|coat of arms|chart|graph|drawing|sketch|stamp|banknote|coin|poster|screenshot|svg|text|document)\b|схема|карта/i;
+  // Estetik bo'lmagan rasmiy binolar va hujjatli suratlar.
+  const DULL = /\b(institute|academy|ministry|administration|headquarters|university|school|hospital|clinic|office|bank|court|police|factory|plant|warehouse|parking lot|gas station|construction|demolition|renovation|repair|damage|accident|protest|election|conference|meeting|signage|address|plaque)\b|академи|институт|министерств|управлени|школ|больниц|университет|завод|ремонт|адрес|ул\.|улица .* \d/i;
+  // Bitta seriyadagi deyarli bir xil suratlarning faqat bittasi chiqadi.
+  const seriesKey = t => t.toLowerCase().replace(/[^a-zа-яё\u00c0-\u024f]+/gi, ' ').replace(/\b(jpg|jpeg|img|dsc|file)\b/g, '').trim().split(' ').slice(0, 4).join(' ');
   function fromCommons(pg) {
     const ii = pg.imageinfo && pg.imageinfo[0];
     if (!ii || !ii.thumburl || !/jpe?g|webp|tiff/i.test(ii.mime || '')) return null;
     if (ii.width < 900 || ii.height < 560) return null;
     const r = ii.width / ii.height;
-    if (r > 2.3 || r < 0.5 || BAD.test(pg.title)) return null;
+    if (r > 2.3 || r < 0.5 || BAD.test(pg.title) || DULL.test(pg.title)) return null;
     const m = ii.extmetadata || {}, v = k => (m[k] && m[k].value) || '';
     const title = pg.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/_/g, ' ')
       .replace(/^\d{4}-\d{2}-\d{2}\s*|\(\d{6,}\)|\s\d{7,}\b|\(cropped\)|\b(IMG|DSC|DSCF|P)[_ -]?\d+\b|\s\d{1,4}$/gi, '').replace(/\s*[-–,]\s*$/, '');
@@ -356,7 +362,7 @@
       if (offline || !navigator.onLine) throw new Error('offline');
       let got = 0, tries = 0;
       // Har qidiruvdan bir martada bir nechta surat olinadi, shunda mavzular aralashib turadi.
-      const take = feeds.length > 1 ? (feeds.length > 10 ? 4 : 6) : BATCH;
+      const take = feeds.length > 1 ? (feeds.length > 10 ? 2 : 5) : BATCH;
       const want = isPin() ? Math.max(14, colCount * 4) : 14;
       while (got < want && tries < 8) {
         const open = feeds.filter(f => !f.done || f.buf.length);
@@ -368,7 +374,14 @@
           if (my !== gen) return;
           if (f.src === 'm') mTotal = f.total;
         }
-        f.buf.splice(0, take).forEach(w => { if (ids.has(w.id)) return; ids.add(w.id); place(makeWork(w)); got++; });
+        f.buf.splice(0, take).forEach(w => {
+          const key = w.photo ? 's:' + seriesKey(w.title) : '';
+          if (ids.has(w.id) || (key && ids.has(key))) return;
+          ids.add(w.id);
+          if (key) ids.add(key);
+          place(makeWork(w));
+          got++;
+        });
       }
       // Zal tugasa: shu guruhdagi keyingi zal davom etadi.
       if (hallId !== 'saved' && !feeds.some(f => !f.done || f.buf.length)) {
