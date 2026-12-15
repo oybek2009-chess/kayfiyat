@@ -52,7 +52,8 @@
   // QI = Commons'dagi "Quality images" (sifati tekshirilgan fotolar).
   const QI = ' incategory:Quality_images';
   const HALLS = [
-    { id: 'vayb', name: 'Hammasi', group: 'Vayb' },
+    { id: 'vayb', name: 'Siz uchun', group: 'Asosiy' },
+    { id: 'saved', name: 'Saqlanganlar', group: 'Asosiy' },
     { id: 'sssr', name: 'SSSR uylari', group: 'Vayb', feeds: ['c:Khrushchyovka', 'c:Soviet apartment block', 'c:панельный дом микрорайон', 'c:хрущёвка', 'c:Soviet modernism architecture', 'c:Soviet mosaic facade', 'c:microdistrict' + QI, 'c:Brezhnevka'] },
     { id: 'atmo', name: 'Atmosferali joylar', group: 'Vayb', feeds: ['c:fog forest' + QI, 'c:misty mountains' + QI, 'c:foggy street', 'c:rainy street night', 'c:mist lake' + QI, 'c:fog bridge' + QI] },
     { id: 'manzara', name: 'Vaybli manzaralar', group: 'Vayb', feeds: ['c:golden hour city' + QI, 'c:sunset skyline' + QI, 'c:night city panorama' + QI, 'c:city lights night' + QI, 'c:blue hour' + QI] },
@@ -66,6 +67,11 @@
     { id: 'qish', name: 'Qishki tun', group: 'Vayb', feeds: ['c:snow night street' + QI, 'c:winter night city', 'c:snowy forest' + QI, 'c:snow street lamp'] },
     { id: 'yaponiya', name: "Yaponiya ko'chalari", group: 'Vayb', feeds: ['c:Tokyo alley night', 'c:Kyoto street' + QI, 'c:vending machine Japan night', 'c:Osaka street night', 'c:Tokyo street' + QI] },
     { id: 'kutubxona', name: 'Kutubxonalar', group: 'Vayb', feeds: ['c:library interior' + QI, 'c:old library reading room', 'c:library hall' + QI] },
+    { id: 'haykal', name: 'Haykallar', group: 'Vayb', feeds: ['c:marble statue' + QI, 'c:sculpture museum' + QI, 'c:marble bust' + QI, 'c:baroque sculpture' + QI] },
+    { id: 'osmon', name: 'Osmon va bulutlar', group: 'Vayb', feeds: ['c:cumulus clouds' + QI, 'c:clouds sky' + QI, 'c:sunset clouds' + QI, 'c:storm clouds' + QI] },
+    { id: 'mushuk', name: 'Mushuklar', group: 'Vayb', feeds: ['c:cat portrait' + QI, 'c:kitten' + QI, 'c:black cat' + QI, 'c:cat sleeping' + QI] },
+    { id: 'meva', name: 'Mevalar', group: 'Vayb', feeds: ['c:lemons' + QI, 'c:citrus fruit' + QI, 'c:pomegranate' + QI, 'c:cherries' + QI] },
+    { id: 'kozlar', name: "Ko'zlar", group: 'Vayb', feeds: ['c:human eye macro', 'c:eye close-up' + QI, 'c:iris eye macro'] },
     { id: 'klassika', name: "Barcha asarlar", group: 'Klassika', feeds: ['m:'] },
     { id: 'k-manzara', name: 'Manzara', group: 'Klassika', feeds: ['m:landscape'] },
     { id: 'k-dengiz', name: 'Dengiz', group: 'Klassika', feeds: ['m:sea'] },
@@ -75,7 +81,8 @@
     { id: 'k-yaponiya', name: 'Yapon grafikasi', group: 'Klassika', feeds: ['m:japan'] }
   ];
   // "Hammasi" — barcha vayb zallari aralash.
-  HALLS[0].feeds = HALLS.filter(h => h.group === 'Vayb' && h.feeds).flatMap(h => h.feeds);
+  // "Siz uchun" — hamma vayb zallari va klassik rasmlar aralash.
+  HALLS[0].feeds = HALLS.filter(h => h.group === 'Vayb' && h.feeds).flatMap(h => h.feeds).concat(['m:', 'm:portrait', 'm:landscape', 'm:still life']);
   const hallById = id => HALLS.find(h => h.id === id);
   let lastGroup = '';
   $('chips').innerHTML = HALLS.map(h => {
@@ -88,9 +95,61 @@
   let gen = 0, hallId = 'vayb', search = '', feeds = [], fi = 0, loading = false, offline = false, ids = new Set(), works = [], toyCount = 0, mTotal = 0;
   let cols = [], colCount = 0;
 
+  /* ---------- Ko'rinish: pin yoki muzey ---------- */
+  const isPin = () => document.body.classList.contains('pin');
+  function setView(pin) {
+    document.body.classList.toggle('pin', pin);
+    store.set('view', pin ? 'pin' : 'museum');
+    $('view-btn').hidden = pin;
+    colCount = 0;
+    buildCols();
+  }
+  $('view-btn').addEventListener('click', () => { setView(true); if (K.Sound) K.Sound.fx('click'); });
+
+  /* ---------- Saqlanganlar ---------- */
+  const PIN_FIELDS = ['id', 'src', 'big', 'hq', 'w', 'h', 'title', 'artist', 'date', 'technique', 'painting', 'photo', 'url', 'source', 'license', 'rows'];
+  const pins = () => store.get('pins', []);
+  const isSaved = id => pins().some(x => x.id === id);
+  function paintSave(b, on) {
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Saqlanganlardan olib tashlash' : 'Saqlash');
+    b.innerHTML = (on ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 14.2 3.8 10l-1.4 1.4L8 17 18 7l-1.4-1.4z"/></svg><span>Saqlandi</span>' : '<span>Saqlash</span>');
+  }
+  function toggleSave(w) {
+    let list = pins();
+    const on = !list.some(x => x.id === w.id);
+    if (on) list.unshift(Object.fromEntries(PIN_FIELDS.map(k => [k, w[k]])));
+    else list = list.filter(x => x.id !== w.id);
+    store.set('pins', list.slice(0, 400));
+    if (K.Sound) K.Sound.fx(on ? 'pop' : 'click');
+    document.querySelectorAll('.pin-save').forEach(b => { const x = works[+b.dataset.n]; if (x && x.id === w.id) paintSave(b, on); });
+    return on;
+  }
+
+  /* ---------- Chap menyu ---------- */
+  function markRail() {
+    document.querySelectorAll('.rail [data-go]').forEach(b => {
+      const g = b.dataset.go;
+      b.setAttribute('aria-current', String(!search && g === hallId || (g === 'search' && !!search)));
+    });
+  }
+  document.querySelector('.rail').addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    const g = b.dataset.go;
+    if (g === 'view') { setView(false); return; }
+    if (g === 'search') { window.scrollTo({ top: 0, behavior: 'smooth' }); $('q').focus(); return; }
+    $('q').value = '';
+    reset(g);
+  });
+
   /* ---------- Masonry ustunlar ---------- */
   function wantedCols() {
     const w = innerWidth;
+    if (isPin()) {
+      const free = w - (w > 700 ? 72 : 0) - 32;
+      return Math.max(2, Math.floor((free + 16) / (204 + 16)));
+    }
     return w >= 1250 ? 4 : w >= 880 ? 3 : w >= 540 ? 2 : 1;
   }
   function buildCols() {
@@ -156,7 +215,7 @@
       .replace(/^\d{4}-\d{2}-\d{2}\s*|\(\d{6,}\)|\s\d{7,}\b|\(cropped\)|\b(IMG|DSC|DSCF|P)[_ -]?\d+\b|\s\d{1,4}$/gi, '').replace(/\s*[-–,]\s*$/, '');
     const year = (strip(v('DateTimeOriginal')).match(/\b(1[89]\d\d|20\d\d)\b/) || [])[0] || '';
     return {
-      id: 'c' + pg.pageid, src: ii.thumburl, hq: ii.thumburl.replace(/\/\d+px-/, '/1800px-'), w: ii.thumbwidth || ii.width, h: ii.thumbheight || ii.height,
+      id: 'c' + pg.pageid, src: ii.thumburl, big: ii.thumburl.replace(/\/\d+px-/, '/1280px-'), hq: ii.thumburl.replace(/\/\d+px-/, '/2000px-'), w: ii.thumbwidth || ii.width, h: ii.thumbheight || ii.height,
       title: clip(title, 70) || 'Nomsiz surat', artist: clip(strip(v('Artist')), 48) || 'Commons muallifi', date: year,
       technique: v('LicenseShortName') || 'Erkin litsenziya', painting: false, photo: true,
       url: ii.descriptionurl, source: 'Wikimedia Commons', license: v('LicenseShortName') || 'Erkin litsenziya', rows: []
@@ -177,6 +236,22 @@
     frame.setAttribute('aria-label', `${w.title} — ${w.artist}. Kattalashtirish`);
     frame.dataset.n = w.n;
     fig.querySelector('.plaque').innerHTML = `<b>${esc(w.title)}</b><span>${esc(w.artist)}${w.date ? ', ' + esc(w.date) : ''}</span><small>${esc(w.technique)}</small>`;
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'pin-save';
+    save.dataset.n = w.n;
+    paintSave(save, isSaved(w.id));
+    fig.appendChild(save);
+    if (w.url) {
+      const open = document.createElement('a');
+      open.className = 'pin-open';
+      open.href = w.url;
+      open.target = '_blank';
+      open.rel = 'noopener';
+      open.setAttribute('aria-label', 'Manba sahifasini ochish');
+      open.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11zM4 5h5v2H6v7h7v-3h2v5H4z"/></svg>';
+      fig.appendChild(open);
+    }
     imgObs.observe(fig);
     fig._work = w;
     return fig;
@@ -256,7 +331,7 @@
     }
     const j = await getJSON(COMMONS + '?' + new URLSearchParams({
       action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: 'filetype:bitmap ' + f.q, gsrnamespace: '6',
-      gsrlimit: '24', gsroffset: String(f.off || 0), prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '900',
+      gsrlimit: '24', gsroffset: String(f.off || 0), prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '600',
       iiextmetadatafilter: 'Artist|LicenseShortName|DateTimeOriginal'
     }));
     if (j.continue && j.continue.gsroffset) f.off = j.continue.gsroffset; else f.done = true;
@@ -282,7 +357,8 @@
       let got = 0, tries = 0;
       // Har qidiruvdan bir martada bir nechta surat olinadi, shunda mavzular aralashib turadi.
       const take = feeds.length > 1 ? (feeds.length > 10 ? 4 : 6) : BATCH;
-      while (got < 14 && tries < 6) {
+      const want = isPin() ? Math.max(14, colCount * 4) : 14;
+      while (got < want && tries < 8) {
         const open = feeds.filter(f => !f.done || f.buf.length);
         if (!open.length) break;
         const f = open[fi++ % open.length];
@@ -295,9 +371,9 @@
         f.buf.splice(0, take).forEach(w => { if (ids.has(w.id)) return; ids.add(w.id); place(makeWork(w)); got++; });
       }
       // Zal tugasa: shu guruhdagi keyingi zal davom etadi.
-      if (!feeds.some(f => !f.done || f.buf.length)) {
+      if (hallId !== 'saved' && !feeds.some(f => !f.done || f.buf.length)) {
         const h = hallById(hallId);
-        const same = HALLS.filter(x => h && x.group === h.group && x.feeds);
+        const same = HALLS.filter(x => h && x.group === h.group && x.feeds && x.id !== 'saved');
         const next = same[(same.indexOf(h) + 1) % same.length] || HALLS[0];
         hallId = next.id;
         feeds = makeFeeds(next.feeds);
@@ -348,14 +424,24 @@
     search = (q || '').trim();
     const hall = hallById(h) || HALLS[0];
     hallId = search ? '' : hall.id;
-    feeds = makeFeeds(search ? ['c:' + search, 'm:' + search] : hall.feeds);
+    feeds = makeFeeds(search ? ['c:' + search, 'm:' + search] : hall.feeds || []);
     gen++;
     loading = false;
     fi = 0; mTotal = 0; ids = new Set(); works = []; toyCount = 0; order = 0;
     colCount = 0;
     $('hall').innerHTML = '';
     buildCols();
-    $('hall-title').textContent = search ? `«${search}» bo'yicha` : (hall.group === 'Klassika' ? 'Klassika: ' + hall.name : hall.name === 'Hammasi' ? 'Barcha vayblar' : hall.name);
+    $('hall-title').textContent = search ? `«${search}» bo'yicha` : (hall.group === 'Klassika' ? 'Klassika: ' + hall.name : hall.name);
+    markRail();
+    if (hall.id === 'saved' && !search) {
+      history.replaceState(null, '', '#h=saved');
+      setOffline(false);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      const list = pins();
+      list.forEach(w => { ids.add(w.id); place(makeWork(Object.assign({}, w))); });
+      $('stat').textContent = list.length ? `${list.length} ta saqlangan surat` : "Hali hech narsa saqlanmagan. Kartaga sichqonchani olib boring va «Saqlash»ni bosing.";
+      return;
+    }
     markChip();
     history.replaceState(null, '', search ? '#q=' + encodeURIComponent(search) : '#h=' + hall.id);
     setOffline(false);
@@ -386,7 +472,11 @@
     const img = new Image();
     img.alt = `${w.title} — ${w.artist}`;
     img.src = w.src;
-    img.onload = () => img.classList.add('ready');
+    img.onload = () => {
+      img.classList.add('ready');
+      // Avval kichik nusxa ko'rinadi, keyin kattasi jimgina almashadi.
+      if (w.big && !img.dataset.big) { img.dataset.big = '1'; const b = new Image(); b.onload = () => { if (img.isConnected) img.src = w.big; }; b.src = w.big; }
+    };
     img.onerror = () => toyify(fig, '404 · rasm yuklanmadi');
     canvas.appendChild(img);
     $('lb-frame').replaceChildren(fig);
@@ -423,6 +513,8 @@
   }
   addEventListener('resize', sizeLb);
   $('hall').addEventListener('click', e => {
+    const sb = e.target.closest('.pin-save');
+    if (sb) { const w = works[+sb.dataset.n]; if (w) toggleSave(w); return; }
     const f = e.target.closest('.frame.clickable');
     if (f) openLb(+f.dataset.n);
   });
@@ -454,6 +546,7 @@
   $('year').textContent = new Date().getFullYear();
   buildCols();
   const hq = decodeURIComponent((location.hash.match(/q=([^&]*)/) || [])[1] || '');
+  $('view-btn').hidden = isPin();
   const hh = (location.hash.match(/h=([\w-]+)/) || [])[1] || 'vayb';
   if (hq) $('q').value = hq;
   reset(hh, hq);

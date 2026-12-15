@@ -307,3 +307,106 @@ body.lights-off .exhibit::before { background: radial-gradient(ellipse 55% 75% a
 .nf p { margin: 0 auto 26px; max-width: 46ch; color: var(--wall-soft); }
 .nf .exhibit { width: min(360px, 82vw); margin: 60px auto 0; }
 .nf .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+
+/* =================================================================
+ * Pin ko'rinish: qora fon, ko'p tor ustunlar, ramkasiz yumaloq kartalar.
+ * Muzey ko'rinishi (ramkalar) — body'da "pin" klassi bo'lmaganda.
+ * ================================================================= */
+.rail { display: none; }
+.pin-save { display: none; }
+
+body.pin { --wall-ink: #f1f1f1; --wall-soft: #a3a3a3; --card: 16px; background: #000; color: #f1f1f1; padding-left: 72px; }
+body.pin::before { display: none; }
+
+/* Chap menyu. */
+body.pin .rail { position: fixed; z-index: 40; left: 0; top: 0; bottom: 0; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0;
+  background: #000; border-right: 1px solid #1c1c1c; }
+.rail a, .rail button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 14px; background: none; color: #e8e8e8; text-decoration: none;
+  transition: background-color .2s, transform .4s var(--spring); }
+.rail a:hover, .rail button:hover { background: #1f1f1f; }
+.rail button:active { transform: scale(.9); }
+.rail button[aria-current="true"] { background: #f1f1f1; color: #000; }
+.rail svg { width: 24px; height: 24px; fill: currentColor; }
+.rail-logo { margin-bottom: 10px; }
+.rail-logo span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font: 600 20px/1 var(--serif); color: #1a1205;
+  background: radial-gradient(circle at 35% 30%, #fff1c2, #d9a54a 60%, #8a6022); box-shadow: 0 2px 8px rgba(217, 165, 74, .4); }
+@media (max-width: 700px) {
+  body.pin { padding-left: 0; padding-bottom: 66px; }
+  body.pin .rail { top: auto; right: 0; width: auto; height: 62px; flex-direction: row; justify-content: space-around; padding: 0 8px; border-right: 0; border-top: 1px solid #1c1c1c; }
+  .rail-logo { margin-bottom: 0; }
+}
+
+/* Tepadagi qidiruv. */
+body.pin .m-top { position: sticky; top: 0; width: 100%; margin: 0; padding: 12px 16px 8px; gap: 8px 12px; border-radius: 0; background: rgba(0, 0, 0, .92);
+  box-shadow: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+body.pin .m-back, body.pin .m-title, body.pin .m-tools { display: none; }
+body.pin .m-search { flex: 1 1 100%; min-height: 48px; border-radius: 16px; background: #1e1e1e; box-shadow: none; }
+body.pin .m-search input::placeholder { color: #8f8f8f; }
+body.pin .chips button { min-height: 34px; padding: 0 14px; font-size: 14px; opacity: 1; color: #e8e8e8; }
+body.pin .chips button:hover { background: #1f1f1f; }
+body.pin .chips button[aria-pressed="true"] { background: #f1f1f1; color: #000; }
+body.pin .m-intro { margin: 18px 16px 4px; width: auto; }
+body.pin .m-intro h2 { font: 600 22px/1.2 var(--sans); font-style: normal; }
+body.pin .m-intro p:not(.m-stat) { display: none; }
+body.pin .m-stat { font-size: 13px; }
+body.pin .offline { width: auto; margin: 16px; background: #141414; }
+
+/* Kartalar. */
+body.pin .hall { width: auto; margin: 10px 16px 0; gap: 16px; }
+body.pin .hall-col { gap: 18px; }
+body.pin .exhibit { animation: pin-in .6s var(--ease-out) both; }
+@keyframes pin-in { from { opacity: 0; transform: translateY(12px); } }
+body.pin .exhibit::before, body.pin .lamp, body.pin .wire { display: none; }
+body.pin .frame { padding: 0; border-radius: var(--card); background: none; box-shadow: none; overflow: hidden; }
+body.pin .frame::after { display: none; }
+body.pin .frame::before { -webkit-mask: none; mask: none; padding: 0; z-index: 4; border-radius: inherit; background: rgba(0, 0, 0, .32); opacity: 0; transition: opacity .25s; }
+body.pin .frame.clickable:hover { transform: none; box-shadow: none; }
+body.pin .frame.clickable:hover::before { opacity: 1; }
+body.pin .mould, body.pin .mat { padding: 0; background: none; box-shadow: none; border-radius: inherit; }
+body.pin .mat::after, body.pin .canvas.weave::after { display: none; }
+body.pin .canvas { border-radius: var(--card); box-shadow: none; background: #1e1e1e; }
+body.pin .canvas.loading::before { background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .06) 50%, transparent 70%) #1c1c1c; background-size: 250% 100%; }
+body.pin .canvas.toyed { border-radius: var(--card); }
+
+/* Saqlash tugmasi: karta ustiga borganda chiqadi. */
+body.pin .pin-save { position: absolute; z-index: 6; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
+  border: 0; border-radius: 999px; font: 600 14px/1 var(--sans); color: #1a1205; background: #f2c86b; opacity: 0; transform: translateY(-4px);
+  transition: opacity .2s, transform .35s var(--spring), background-color .2s; }
+body.pin .exhibit:hover .pin-save, body.pin .pin-save:focus-visible, body.pin .pin-save[aria-pressed="true"] { opacity: 1; transform: none; }
+body.pin .pin-save[aria-pressed="true"] { background: #f1f1f1; color: #000; }
+body.pin .pin-save svg { width: 16px; height: 16px; fill: currentColor; }
+@media (hover: none) { body.pin .pin-save { opacity: .92; transform: none; height: 34px; padding: 0 10px; } body.pin .pin-save span { display: none; } }
+
+/* Karta osti: qisqa nom va muallif. */
+body.pin .plaque { width: auto; margin: 8px 4px 0; padding: 0; border-radius: 0; background: none; box-shadow: none; color: #f1f1f1; }
+body.pin .plaque b { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font: 600 13.5px/1.3 var(--sans); font-style: normal; }
+body.pin .plaque span { margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: #9a9a9a; }
+body.pin .plaque small { display: none; }
+body.pin .plaque.err small { display: block; margin-top: 3px; font-size: 10.5px; color: #ff8a73; }
+
+/* Katta ko'rinish. */
+body.pin .lightbox::backdrop { background: rgba(0, 0, 0, .94); }
+body.pin .lb-stage::before { display: none; }
+body.pin .lb-stage .canvas { border-radius: 24px; }
+body.pin .lb-stage .frame { border-radius: 24px; }
+body.pin .lb-info { background: #121212; border-left-color: #1f1f1f; border-radius: 0; }
+
+body.pin .loader { padding: 36px 0 60px; }
+body.pin .m-foot { width: auto; margin: 0 16px 24px; border-top-color: #1c1c1c; }
+
+/* Skrinshotga yaqinroq: bo'limlar oddiy matn, tanlangani ostida chiziq. */
+body.pin .chips { gap: 4px; }
+body.pin .chip-sep { display: none; }
+body.pin .chips button { position: relative; min-height: 34px; padding: 0 10px; border-radius: 8px; background: none; font-size: 14px; font-weight: 600; }
+body.pin .chips button[aria-pressed="true"] { background: none; color: #fff; }
+body.pin .chips button[aria-pressed="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; border-radius: 2px; background: #fff; }
+body.pin .m-search { background: #2b2b2b; border-radius: 14px; }
+body.pin .plaque b { -webkit-line-clamp: 1; height: 1.3em; }
+body.pin .plaque span { display: none; }
+
+/* Karta ustida: manbaga havola (pastki o'ng burchak). */
+.pin-open { display: none; }
+body.pin .pin-open { position: absolute; z-index: 6; display: grid; place-items: center; right: 10px; bottom: calc(8px + 1.3 * 13.5px + 10px); width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #000;
+  opacity: 0; transition: opacity .2s; }
+body.pin .exhibit:hover .pin-open, body.pin .pin-open:focus-visible { opacity: 1; }
+body.pin .pin-open svg { width: 16px; height: 16px; fill: currentColor; }
