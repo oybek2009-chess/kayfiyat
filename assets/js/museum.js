@@ -56,6 +56,13 @@
   const HALLS = [
     { id: 'vayb', name: 'Siz uchun', group: 'Asosiy' },
     { id: 'saved', name: 'Saqlanganlar', group: 'Asosiy' },
+    // Pinterest lentangizdagi didga qarab: brutalizm, zinapoyalar, Rim va Parij, kod va texnika, tashlandiq joylar, minimalizm.
+    { id: 'brutal', name: 'Brutalizm', group: 'Didingiz', feeds: ['c:brutalism' + QI, 'c:Barbican Estate' + QI, 'c:Habitat 67', 'c:concrete staircase', 'c:concrete' + FP] },
+    { id: 'zina', name: 'Zinapoyalar', group: 'Didingiz', feeds: ['c:spiral staircase' + FP, 'c:staircase' + QI, 'c:spiral staircase' + QI] },
+    { id: 'rim', name: 'Rim va Parij', group: 'Didingiz', feeds: ['c:Rome' + FP, 'c:Pantheon Rome' + QI, 'c:Colosseum' + QI, 'c:Paris night' + QI, 'c:Paris street' + QI] },
+    { id: 'kod', name: 'Kod va texnika', group: 'Didingiz', feeds: ['c:server room', 'c:printed circuit board macro', 'c:circuit board' + QI, 'c:old computers museum', 'c:CRT monitor'] },
+    { id: 'tashlandiq', name: 'Tashlab ketilgan', group: 'Didingiz', feeds: ['c:abandoned' + FP, 'c:abandoned building' + QI, 'c:abandoned computer', 'c:abandoned snow'] },
+    { id: 'minimal', name: 'Minimal', group: 'Didingiz', feeds: ['c:minimalist architecture' + QI, 'c:concrete wall shadow' + QI, 'c:white wall shadow'] },
     { id: 'sssr', name: 'SSSR uylari', group: 'Vayb', feeds: ['c:Khrushchyovka', 'c:Soviet bus stop', 'c:Soviet mosaic', 'c:brutalist architecture' + QI, 'c:Plattenbau' + QI, 'c:панельный дом', 'c:Soviet modernism architecture', 'c:Soviet apartment block'] },
     { id: 'atmo', name: 'Atmosferali joylar', group: 'Vayb', feeds: ['c:fog' + FP, 'c:mist forest' + FP, 'c:fog' + QI + ' forest', 'c:rain night street', 'c:misty mountains' + FP] },
     { id: 'manzara', name: 'Vaybli manzaralar', group: 'Vayb', feeds: ['c:night city' + FP, 'c:sunset' + FP, 'c:blue hour' + FP, 'c:skyline night' + QI, 'c:golden hour' + FP] },
@@ -84,7 +91,7 @@
   ];
   // "Hammasi" — barcha vayb zallari aralash.
   // "Siz uchun" — hamma vayb zallari va klassik rasmlar aralash.
-  HALLS[0].feeds = HALLS.filter(h => h.group === 'Vayb' && h.feeds).flatMap(h => h.feeds).concat(['m:', 'm:portrait', 'm:landscape', 'm:still life']);
+  HALLS[0].feeds = HALLS.filter(h => (h.group === 'Vayb' || h.group === 'Didingiz') && h.feeds).flatMap(h => h.feeds).concat(['m:', 'm:portrait', 'm:landscape', 'm:still life']);
   const hallById = id => HALLS.find(h => h.id === id);
   let lastGroup = '';
   $('chips').innerHTML = HALLS.map(h => {
