@@ -1,0 +1,9 @@
+# Muharrir va tizim fayllari
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Mahalliy sozlamalar
+.claude/
+node_modules/

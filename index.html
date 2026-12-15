@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="uz" data-tone="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayfiyat — estetik uslublar galereyasi</title>
+  <meta name="description" content="Kayfiyat — 19 ta estetik uslub: pastel, dark academia, vaporwave, cyberpunk, sakura, koinot, shimol shu'lasi va boshqalar. Har birida o'z ranglari, shrifti va batafsil jonli manzarasi, interfeysi esa Liquid Glass uslubida.">
+  <meta name="theme-color" content="#ffe4ec">
+  <meta property="og:title" content="Kayfiyat — estetik uslublar galereyasi">
+  <meta property="og:description" content="19 ta estetik uslub, batafsil jonli manzaralar va yuklab olinadigan fon rasmlari.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Caveat:wght@600&family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;800&family=Josefin+Sans:wght@400;600&family=Lora:ital,wght@0,500;1,500&family=Monoton&family=Orbitron:wght@700&family=Pacifico&family=Playfair+Display:ital,wght@1,600&family=Quicksand:wght@500;700&family=Syne:wght@800&family=Unbounded:wght@500&family=VT323&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <div class="atmo" id="atmo" aria-hidden="true"><div class="atmo-layer"></div><div class="atmo-layer"></div></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <a class="skip" href="#gallery">Uslublar ro'yxatiga o'tish</a>
+
+  <div class="wrap" id="top">
+    <header class="top glass">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--accent)"/><circle cx="40" cy="24" r="9" fill="var(--bg)"/><path d="M6 44 Q20 34 32 42 T58 38 V50 Q32 66 6 50Z" fill="var(--bg)" opacity=".85"/></svg>
+        Kayfiyat
+      </div>
+      <nav class="top-nav" aria-label="Bo'limlar">
+        <a href="#play">O'yingoh</a><a href="#gallery">Uslublar</a><a href="#art">Galereya</a><a href="#contact">Aloqa</a>
+      </nav>
+      <div class="top-right">
+        <span class="count" id="count" aria-label="Joriy uslub raqami">1 / 19</span>
+        <button class="icon-btn glass" id="sound" type="button" aria-pressed="false" aria-label="Tovush muhitini yoqish" title="Tovush (S)">
+          <svg viewBox="0 0 20 20" id="sound-icon"><path d="M3 7h3l5-4v14l-5-4H3z"/><path d="M14 7l5 6M19 7l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn glass" id="auto" type="button" aria-pressed="false" aria-label="Avtomatik almashtirish" title="Avto (A)">
+          <svg viewBox="0 0 20 20"><path d="M10 3a7 7 0 1 0 6.6 4.7l-1.9.6A5 5 0 1 1 10 5v3l4-4-4-4z"/></svg>
+        </button>
+        <button class="icon-btn glass" id="pause" type="button" aria-pressed="false" aria-label="Harakatni to'xtatish" title="Harakat (P)">
+          <svg viewBox="0 0 20 20" id="pause-icon"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg>
+        </button>
+        <button class="icon-btn glass" id="settings-btn" type="button" aria-label="Sozlamalarni ochish" aria-expanded="false" aria-controls="settings" title="Sozlamalar (,)">
+          <svg viewBox="0 0 20 20"><path d="M8.6 1.5h2.8l.4 2.3c.6.2 1.1.5 1.6.9l2.2-.8 1.4 2.4-1.8 1.5a6 6 0 0 1 0 1.9l1.8 1.5-1.4 2.4-2.2-.8c-.5.4-1 .7-1.6.9l-.4 2.3H8.6l-.4-2.3a6 6 0 0 1-1.6-.9l-2.2.8L3 12.8l1.8-1.5a6 6 0 0 1 0-1.9L3 7.9l1.4-2.4 2.2.8c.5-.4 1-.7 1.6-.9zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </button>
+        <button class="icon-btn glass" id="zen" type="button" aria-label="Qulf ekrani rejimi" title="Qulf ekrani (Z)">
+          <svg viewBox="0 0 20 20"><path d="M3 3h5v2H5v3H3zM12 3h5v5h-2V5h-3zM3 12h2v3h3v2H3zM15 12h2v5h-5v-2h3z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="hero">
+      <div class="scene" id="scene" role="img" aria-label="Uslub manzarasi">
+        <div id="scene-art"></div>
+        <div class="lens glass" id="lens" aria-hidden="true" title="Suring · ikki marta bossangiz joyiga qaytadi">
+          <div class="lens-view" id="lens-view"></div>
+          <span class="lens-text">Kayfiyat</span>
+        </div>
+        <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+        <div class="lock" id="lock">
+          <div class="lock-date" id="lock-date"></div>
+          <div class="lock-time" id="lock-time">00:00</div>
+          <p class="lock-quote glass" id="lock-quote"></p>
+          <button class="icon-btn glass lock-exit" id="zen-exit" type="button" aria-label="Qulf ekranidan chiqish">
+            <svg viewBox="0 0 20 20"><path d="M5 3.6L10 8.6l5-5L16.4 5l-5 5 5 5-1.4 1.4-5-5-5 5L3.6 15l5-5-5-5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel glass" aria-live="polite">
+        <div class="title-row">
+          <div>
+            <p class="kicker">Bugungi kayfiyat</p>
+            <h1 id="name">Yumshoq pastel</h1>
+          </div>
+          <button class="icon-btn glass fav" id="fav" type="button" aria-pressed="false" aria-label="Sevimlilarga qo'shish" title="Sevimli (F)">
+            <svg viewBox="0 0 20 20"><path d="M10 17.5l-1.2-1.1C4.4 12.5 1.7 10 1.7 6.9 1.7 4.4 3.6 2.5 6 2.5c1.5 0 2.9.7 4 1.8 1.1-1.1 2.5-1.8 4-1.8 2.4 0 4.3 1.9 4.3 4.4 0 3.1-2.7 5.6-7.1 9.5z"/></svg>
+          </button>
+        </div>
+        <p class="quote" id="quote">«Bugun o'zingga mehribon bo'l — gullar ham shoshilmaydi.»</p>
+        <p class="desc" id="desc">Och pushti, krem va iliq tong yorug'i.</p>
+
+        <ul class="palette" id="palette" aria-label="Uslub ranglari"></ul>
+
+        <div class="actions">
+          <button class="btn glass" id="prev" type="button" aria-label="Oldingi uslub">← Oldingi</button>
+          <button class="btn glass" id="random" type="button">Tasodifiy</button>
+          <button class="btn solid" id="next" type="button" aria-label="Keyingi uslub">Keyingi →</button>
+        </div>
+        <div class="actions">
+          <button class="btn small glass" id="dl-phone" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 2h2v9l3-3 1.4 1.4L10 14.8 4.6 9.4 6 8l3 3zM3 16h14v2H3z"/></svg>
+            Telefon uchun fon
+          </button>
+          <button class="btn small glass" id="dl-desktop" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 2h2v9l3-3 1.4 1.4L10 14.8 4.6 9.4 6 8l3 3zM3 16h14v2H3z"/></svg>
+            Kompyuter uchun fon
+          </button>
+          <a class="btn small glass" id="pin" href="https://www.pinterest.com/search/pins/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a8.5 8.5 0 0 0-3.1 16.4c-.1-.7-.1-1.7 0-2.5l1-4.2s-.3-.5-.3-1.3c0-1.2.7-2.1 1.6-2.1.7 0 1.1.6 1.1 1.2 0 .8-.5 1.9-.7 2.9-.2.9.4 1.6 1.3 1.6 1.6 0 2.8-1.7 2.8-4.1 0-2.1-1.5-3.6-3.7-3.6-2.5 0-4 1.9-4 3.9 0 .8.3 1.6.7 2.1.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.1-.5-1.8-2.1-1.8-3.4 0-2.8 2-5.3 5.8-5.3 3 0 5.4 2.2 5.4 5.1 0 3-1.9 5.5-4.6 5.5-.9 0-1.7-.5-2-1l-.5 2.1c-.2.8-.7 1.7-1.1 2.3A8.5 8.5 0 1 0 10 1.5z"/></svg>
+            Pinterest'da ilhom
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Liquid Glass o'yingohi: haqiqiy boshqaruv elementlari va o'yinchoqlar. -->
+    <section class="play" id="play" aria-labelledby="play-title">
+      <div class="play-head">
+        <h2 id="play-title">Liquid Glass o'yingohi</h2>
+        <p>Shisha tugmalar, kalitlar, richag va 12 xil o'yinchoq. Ular bezak emas: harakat, tovush, rang va linzani haqiqatan boshqaradi.</p>
+        <button class="lg-btn reset" id="play-reset" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Qayta tiklash</button>
+      </div>
+
+      <div class="stage">
+        <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <div class="bento">
+          <!-- Tugmalar -->
+          <article class="tile glass t-buttons">
+            <h3>Tugmalar</h3>
+            <div class="row">
+              <button class="lg-btn primary" id="confetti" type="button">Konfetti</button>
+              <button class="lg-btn" type="button">Shisha</button>
+            </div>
+            <div class="row">
+              <button class="lg-round" type="button" aria-label="Yulduz"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L10 14.4l-5.1 2.9 1.2-5.7L1.8 7.7l5.8-.6z"/></svg></button>
+              <button class="lg-round" type="button" aria-label="Uchqun"><svg viewBox="0 0 20 20"><path d="M10 1c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z"/></svg></button>
+              <button class="lg-round" type="button" aria-label="Oy"><svg viewBox="0 0 20 20"><path d="M12.5 2a7.5 7.5 0 1 0 5.5 12.5A6.5 6.5 0 0 1 12.5 2z"/></svg></button>
+              <button class="lg-round" type="button" aria-label="Yurak"><svg viewBox="0 0 20 20"><path d="M10 17.5l-1.2-1.1C4.4 12.5 1.7 10 1.7 6.9 1.7 4.4 3.6 2.5 6 2.5c1.5 0 2.9.7 4 1.8 1.1-1.1 2.5-1.8 4-1.8 2.4 0 4.3 1.9 4.3 4.4 0 3.1-2.7 5.6-7.1 9.5z"/></svg></button>
+            </div>
+            <p class="label">Linza kattalashtirishi</p>
+            <div class="segmented" id="zoom-seg" role="radiogroup" aria-label="Linza kattalashtirishi">
+              <span class="thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" data-zoom="1.2" aria-checked="false">1.2×</button>
+              <button type="button" role="radio" data-zoom="1.35" aria-checked="true">1.35×</button>
+              <button type="button" role="radio" data-zoom="1.8" aria-checked="false">1.8×</button>
+            </div>
+          </article>
+
+          <!-- Kalitlar -->
+          <article class="tile glass t-switches">
+            <h3>Kalitlar</h3>
+            <label class="sw-row">Harakat <button class="lg-switch" id="sw-motion" type="button" role="switch" aria-checked="true" aria-label="Manzara harakati"><i></i></button></label>
+            <label class="sw-row">Tovush <button class="lg-switch" id="sw-sound" type="button" role="switch" aria-checked="false" aria-label="Tovush muhiti"><i></i></button></label>
+            <label class="sw-row">Avto-almashish <button class="lg-switch" id="sw-auto" type="button" role="switch" aria-checked="false" aria-label="Avtomatik almashish"><i></i></button></label>
+          </article>
+
+          <!-- Richag -->
+          <article class="tile glass t-lever">
+            <h3>Richag</h3>
+            <p class="hint">Pastga torting — tasodifiy uslub</p>
+            <div class="lever" id="lever">
+              <div class="lever-slot"></div>
+              <button class="lever-knob" id="lever-knob" type="button" aria-label="Richagni tortish: tasodifiy uslub"></button>
+            </div>
+          </article>
+
+          <!-- Slayderlar -->
+          <article class="tile glass t-sliders">
+            <h3>Slayderlar</h3>
+            <label class="lg-range">
+              <span>Shisha xiraligi <output id="blur-out">16px</output></span>
+              <input type="range" id="blur-range" min="0" max="40" value="16">
+            </label>
+            <label class="lg-range">
+              <span>Shaffoflik <output id="tint-out">30%</output></span>
+              <input type="range" id="tint-range" min="0" max="80" value="30">
+            </label>
+          </article>
+
+          <!-- Pufakchalar -->
+          <article class="tile glass t-bubbles">
+            <h3>Pufakchalar <small id="pop-count">0 / 20</small></h3>
+            <div class="bubbles" id="bubbles"></div>
+          </article>
+
+          <!-- Suyuq tomchilar -->
+          <article class="tile glass t-goo">
+            <h3>Suyuq tomchilar</h3>
+            <p class="hint">Sichqoncha yoki barmoq bilan aralashtiring</p>
+            <div class="goo" id="goo"><i></i><i></i><i></i><i></i><i class="cursor" id="goo-cursor"></i></div>
+          </article>
+
+          <!-- Rang dastagi -->
+          <article class="tile glass t-knob">
+            <h3>Rang dastagi <small id="knob-out">0°</small></h3>
+            <p class="hint">Aylantiring — manzara rangi o'zgaradi</p>
+            <div class="knob-wrap">
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <button class="knob" id="knob" type="button" role="slider" aria-label="Manzara rangi" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><i></i></button>
+            </div>
+          </article>
+
+          <!-- Spinner -->
+          <article class="tile glass t-spinner">
+            <h3>Spinner <small id="spin-out">0 ayl/s</small></h3>
+            <p class="hint">Bosing yoki tez suring</p>
+            <button class="spinner" id="spinner" type="button" aria-label="Spinnerni aylantirish">
+              <svg viewBox="-60 -60 120 120" aria-hidden="true">
+                <g class="arms"><circle r="18"/><circle cx="0" cy="-38" r="18"/><circle cx="33" cy="19" r="18"/><circle cx="-33" cy="19" r="18"/>
+                  <path d="M0 -20 V-38 M17 10 L33 19 M-17 10 L-33 19" stroke-width="20"/></g>
+                <circle class="cap" r="9"/><circle class="cap" cx="0" cy="-38" r="8"/><circle class="cap" cx="33" cy="19" r="8"/><circle class="cap" cx="-33" cy="19" r="8"/>
+              </svg>
+            </button>
+          </article>
+
+          <!-- Hisoblagich -->
+          <article class="tile glass t-stepper">
+            <h3>Hisoblagich</h3>
+            <div class="odometer" id="odometer" aria-live="polite"></div>
+            <div class="stepper">
+              <button class="lg-round" id="step-minus" type="button" aria-label="Kamaytirish">−</button>
+              <button class="lg-round" id="step-plus" type="button" aria-label="Ko'paytirish">+</button>
+            </div>
+          </article>
+
+          <!-- Shisha zar -->
+          <article class="tile glass t-dice">
+            <h3>Shisha zar <small id="dice-out">—</small></h3>
+            <button class="dice-btn" id="dice" type="button" aria-label="Zarni tashlash">
+              <span class="cube" id="cube">
+                <i class="f1"><b></b></i><i class="f2"><b></b><b></b></i><i class="f3"><b></b><b></b><b></b></i>
+                <i class="f4"><b></b><b></b><b></b><b></b></i><i class="f5"><b></b><b></b><b></b><b></b><b></b></i><i class="f6"><b></b><b></b><b></b><b></b><b></b><b></b></i>
+              </span>
+            </button>
+          </article>
+
+          <!-- Ksilofon -->
+          <article class="tile glass t-xylo">
+            <h3>Shisha ksilofon</h3>
+            <p class="hint">Bosing yoki klaviaturada 1–8</p>
+            <div class="xylo" id="xylo"></div>
+          </article>
+
+          <!-- Jele -->
+          <article class="tile glass t-jelly">
+            <h3>Jele</h3>
+            <p class="hint">Tortib qo'yib yuboring — prujinadek tebranadi</p>
+            <div class="jelly-box" id="jelly-box"><div class="jelly" id="jelly"><i></i><i></i></div></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Tomchilarni qo'shib yuboruvchi filtr. -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="goo-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter>
+      </svg>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-head">
+        <h2 id="gallery-title">Barcha <span id="total">19</span> uslub</h2>
+        <div class="filters glass" id="filters" role="group" aria-label="Uslublarni saralash">
+          <button type="button" data-filter="all" aria-pressed="true">Hammasi</button>
+          <button type="button" data-filter="light" aria-pressed="false">Yorug'</button>
+          <button type="button" data-filter="dark" aria-pressed="false">Tungi</button>
+          <button type="button" data-filter="fav" aria-pressed="false">♥ Sevimli</button>
+        </div>
+      </div>
+      <ul class="cards" id="cards"></ul>
+    </section>
+
+    <section class="art-sec" id="art" aria-labelledby="art-title">
+      <div class="art-head">
+        <div>
+          <p class="kicker">Galereya</p>
+          <h2 id="art-title">Mavzular bo'yicha asarlar</h2>
+          <p class="art-lead">Pastga aylantiring: har bir mavzuga yetganda butun sahifa foni o'sha mavzu atmosferasiga sekin o'tadi. Rasm ustiga bossangiz, katta ko'rinishda jonlanadi.</p>
+        </div>
+        <nav class="topic-nav glass" id="topic-nav" aria-label="Galereya mavzulari"></nav>
+      </div>
+      <div class="topics" id="topics"></div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-head">
+        <p class="kicker">Aloqa</p>
+        <h2 id="contact-title">Men bilan bog'laning</h2>
+        <p>Hamkorlik, buyurtma, taklif yoki shunchaki salom: o'zingizga qulay usulni tanlang.</p>
+      </div>
+      <div class="contact-grid">
+        <article class="c-card glass" style="--c:#2aabee">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM9.6 14.6l-.4 4 -1.6-5 9.9-6.2c.5-.3.9-.1.5.2z"/></svg></span>
+          <h3>Telegram</h3>
+          <p class="c-value">@x3_stone</p>
+          <div class="c-actions">
+            <a class="btn small solid" href="https://t.me/x3_stone" target="_blank" rel="noopener">Yozish</a>
+            <button class="icon-btn glass c-copy" type="button" data-copy="@x3_stone" aria-label="Telegram manzilini nusxalash"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2h9a2 2 0 0 1 2 2v9h-2V4H7zM4 6h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v9h9V8z"/></svg></button>
+          </div>
+        </article>
+        <article class="c-card glass" style="--c:#ea4335">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.6zM5.6 7 12 11.5 18.4 7z"/></svg></span>
+          <h3>Gmail</h3>
+          <p class="c-value" id="mail-value">…</p>
+          <div class="c-actions">
+            <a class="btn small solid" id="mail-link" href="#contact">Xat yozish</a>
+            <button class="icon-btn glass c-copy" type="button" id="mail-copy" aria-label="Email manzilini nusxalash"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2h9a2 2 0 0 1 2 2v9h-2V4H7zM4 6h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v9h9V8z"/></svg></button>
+          </div>
+        </article>
+        <article class="c-card glass" style="--c:#34c759">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5 9.5 6c.4.5.4 1.2 0 1.7L8 9.4a12.6 12.6 0 0 0 6.6 6.6l1.7-1.5c.5-.4 1.2-.4 1.7 0l3.5 2.9c.5.4.6 1.2.2 1.7l-1.6 2c-.6.7-1.5 1-2.4.8C10 20.2 3.8 14 2.1 6.5c-.2-.9.1-1.8.8-2.4l2-1.6c.5-.4 1.3-.3 1.7.2z"/></svg></span>
+          <h3>Telefon</h3>
+          <p class="c-value">+998 93 283 81 33</p>
+          <div class="c-actions">
+            <a class="btn small solid" href="tel:+998932838133">Qo'ng'iroq</a>
+            <button class="icon-btn glass c-copy" type="button" data-copy="+998932838133" aria-label="Telefon raqamini nusxalash"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2h9a2 2 0 0 1 2 2v9h-2V4H7zM4 6h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v9h9V8z"/></svg></button>
+          </div>
+        </article>
+      </div>
+      <form class="c-form glass" id="c-form" novalidate>
+        <h3>Tezkor xabar</h3>
+        <div class="c-row">
+          <label>Ismingiz<input name="name" required maxlength="60" autocomplete="name" placeholder="Ismingiz"></label>
+          <label>Mavzu
+            <select name="topic"><option>Hamkorlik</option><option>Buyurtma</option><option>Taklif</option><option>Savol</option><option>Boshqa</option></select>
+          </label>
+        </div>
+        <label>Xabar<textarea name="msg" required rows="4" maxlength="1500" placeholder="Xabaringizni yozing…"></textarea></label>
+        <p class="c-error" id="c-error" role="alert"></p>
+        <div class="c-form-actions">
+          <button class="btn solid" type="submit" data-via="mail">Gmail orqali yuborish</button>
+          <button class="btn" type="submit" data-via="tg">Telegram'da yozish</button>
+        </div>
+        <p class="c-note">Xabar sizning pochta ilovangizda yoki Telegram'da tayyor holda ochiladi. Sayt hech narsani o'zi yubormaydi va saqlamaydi.</p>
+      </form>
+    </section>
+
+    <footer class="foot glass">
+      <span>Tugmalar: <kbd>←</kbd> <kbd>→</kbd> almashtirish · <kbd>R</kbd> tasodifiy · <kbd>P</kbd> harakat · <kbd>S</kbd> tovush · <kbd>A</kbd> avto · <kbd>F</kbd> sevimli · <kbd>Z</kbd> qulf ekrani</span>
+      <span>Shisha linzani manzara ustida suring. Rang ustiga bossangiz, kodi nusxalanadi. <kbd>,</kbd> sozlamalar.</span>
+    </footer>
+
+    <footer class="legal glass" id="legal">
+      <div class="legal-top">
+        <p class="legal-brand">© <span id="year">2026</span> Kayfiyat · Muallif: <a href="https://t.me/x3_stone" target="_blank" rel="noopener">@x3_stone</a></p>
+        <nav class="legal-nav" aria-label="Pastki havolalar">
+          <a href="#art">Galereya</a><a href="#contact">Aloqa</a><button type="button" id="legal-settings">Sozlamalar</button><a href="#top">Yuqoriga ↑</a>
+        </nav>
+      </div>
+      <details class="legal-more">
+        <summary>Mualliflik huquqi va foydalanish shartlari</summary>
+        <ul>
+          <li>Saytdagi barcha manzaralar va galereya rasmlari kod yordamida chizilgan original asarlar. Ular boshqa saytlardan (jumladan Pinterest'dan) ko'chirilmagan.</li>
+          <li>Rasmlarni shaxsiy maqsadda, masalan telefon yoki kompyuter foni sifatida, bemalol ishlatishingiz mumkin.</li>
+          <li>Tijoriy foydalanish, qayta sotish yoki o'z nomingiz bilan tarqatish uchun muallifning yozma ruxsati kerak.</li>
+          <li>Sayt manba kodi MIT litsenziyasi asosida tarqatiladi (LICENSE fayliga qarang). Shriftlar Google Fonts'dan, o'z litsenziyalari ostida.</li>
+          <li>"Pinterest'da ilhom" tugmasi faqat qidiruvga havola: u yerdagi rasmlar o'z mualliflariga tegishli.</li>
+        </ul>
+      </details>
+      <p class="legal-small">Barcha huquqlar himoyalangan. Kayfiyat nomi va dizayni muallifga tegishli.</p>
+    </footer>
+  </div>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-art" id="viewer-art"></div>
+    <div class="viewer-bar glass">
+      <div class="viewer-info">
+        <p class="kicker" id="viewer-topic"></p>
+        <h3 id="viewer-title"></h3>
+        <p class="viewer-meta" id="viewer-meta"></p>
+      </div>
+      <div class="viewer-actions">
+        <button class="icon-btn glass" id="viewer-prev" type="button" aria-label="Oldingi asar"><svg viewBox="0 0 20 20"><path d="M12.5 3.5 6 10l6.5 6.5 1.4-1.4L8.8 10l5.1-5.1z"/></svg></button>
+        <span class="viewer-count" id="viewer-count"></span>
+        <button class="icon-btn glass" id="viewer-next" type="button" aria-label="Keyingi asar"><svg viewBox="0 0 20 20"><path d="M7.5 3.5 14 10l-6.5 6.5-1.4-1.4 5.1-5.1-5.1-5.1z"/></svg></button>
+        <button class="btn small" id="viewer-apply" type="button">Uslubni ochish</button>
+        <button class="btn small solid" id="viewer-dl" type="button">PNG yuklab olish</button>
+        <button class="icon-btn glass" id="viewer-close" type="button" aria-label="Yopish"><svg viewBox="0 0 20 20"><path d="M5 3.6 10 8.6l5-5L16.4 5l-5 5 5 5-1.4 1.4-5-5-5 5L3.6 15l5-5-5-5z"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="settings-scrim" id="settings-scrim" hidden></div>
+  <aside class="settings glass" id="settings" aria-labelledby="settings-title" inert>
+    <div class="settings-head">
+      <div>
+        <h2 id="settings-title">Sozlamalar</h2>
+        <p id="settings-count"></p>
+      </div>
+      <button class="icon-btn glass" id="settings-close" type="button" aria-label="Sozlamalarni yopish"><svg viewBox="0 0 20 20"><path d="M5 3.6 10 8.6l5-5L16.4 5l-5 5 5 5-1.4 1.4-5-5-5 5L3.6 15l5-5-5-5z"/></svg></button>
+    </div>
+    <label class="settings-search"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 2a6.5 6.5 0 0 1 5.2 10.4l4 4-1.4 1.4-4-4A6.5 6.5 0 1 1 8.5 2zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg><input type="search" id="settings-search" placeholder="Sozlamani qidirish…" aria-label="Sozlamani qidirish"></label>
+    <div class="presets" id="presets" role="group" aria-label="Tayyor to'plamlar"></div>
+    <nav class="settings-tabs" id="settings-tabs" aria-label="Sozlama bo'limlari"></nav>
+    <div class="settings-body" id="settings-body"></div>
+    <div class="settings-foot">
+      <button class="btn small" id="settings-export" type="button">Eksport</button>
+      <label class="btn small" for="settings-import">Import<input type="file" id="settings-import" accept="application/json,.json" hidden></label>
+      <button class="btn small solid" id="settings-reset" type="button">Hammasini tiklash</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/themes.js"></script>
+  <script src="assets/js/scene.js"></script>
+  <script src="assets/js/sound.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/playground.js"></script>
+  <script src="assets/js/gallery.js"></script>
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>
