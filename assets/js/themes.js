@@ -13,6 +13,20 @@ window.Kayfiyat = window.Kayfiyat || {};
 
 window.Kayfiyat.styles = [
   {
+    id: 'academia', name: "Qorong'u kutubxona",
+    mist: '#3a2a20', extras: ['dust'], sound: ['crickets', 'pad'], pinterest: 'dark academia aesthetic library candle',
+    more: { near: [['lamps', { xs: [40, 170], color: '#ffc773' }]] },
+    desc: "Eski universitet minorasi, sham yorug'idagi derazalar va tungi ko'rshapalaklar.",
+    quote: "Har bir kitob — sham yorug'ida ochilgan eshik.",
+    head: "'Cormorant Garamond', serif", body: "'Cormorant Garamond', serif", quoteItalic: true,
+    bg: '#2b211b', ink: '#ecdcc0', accent: '#d9a54a', radius: '4px',
+    sky: ['#140f0d', '#4a3526'], orb: { color: '#e9d3a3', x: 110, y: 96, r: 30, craters: true },
+    grain: 0.35,
+    ground: 'city', groundColors: ['#160f0c', '#d9a54a'],
+    mid: [['clocktower', { x: 292 }]], near: ['bats'],
+    particles: 'stars', particleColor: '#e9d3a3'
+  },
+  {
     id: 'pastel', name: "Yumshoq pastel",
     mist: '#ffe9f1', flare: true, extras: ['dust', 'butterflies'], sound: ['birds', 'wind'], pinterest: 'soft pastel pink aesthetic dreamy',
     more: { far: [['rainbow', { y: 300, r: 175, opacity: 0.28 }]] },
@@ -26,20 +40,6 @@ window.Kayfiyat.styles = [
     far: [['balloon', { x: 110, y: 110, s: 1.1, colors: ['#ff8fb1', '#fff1f5'] }], ['balloon', { x: 205, y: 70, s: 0.6, colors: ['#b9a6ff', '#fff1f5'] }]],
     near: ['grass', 'flowers'], flowerColors: ['#ffffff', '#ffe0ec', '#fff5b8'],
     particles: 'sparkles', particleColor: '#ffffff'
-  },
-  {
-    id: 'academia', name: "Qorong'u kutubxona",
-    mist: '#3a2a20', extras: ['dust'], sound: ['crickets', 'pad'], pinterest: 'dark academia aesthetic library candle',
-    more: { near: [['lamps', { xs: [40, 170], color: '#ffc773' }]] },
-    desc: "Eski universitet minorasi, sham yorug'idagi derazalar va tungi ko'rshapalaklar.",
-    quote: "Har bir kitob — sham yorug'ida ochilgan eshik.",
-    head: "'Cormorant Garamond', serif", body: "'Cormorant Garamond', serif", quoteItalic: true,
-    bg: '#2b211b', ink: '#ecdcc0', accent: '#d9a54a', radius: '4px',
-    sky: ['#140f0d', '#4a3526'], orb: { color: '#e9d3a3', x: 110, y: 96, r: 30, craters: true },
-    grain: 0.35,
-    ground: 'city', groundColors: ['#160f0c', '#d9a54a'],
-    mid: [['clocktower', { x: 292 }]], near: ['bats'],
-    particles: 'stars', particleColor: '#e9d3a3'
   },
   {
     id: 'cottage', name: "Qishloq bog'i",

@@ -384,6 +384,11 @@
     }
     if (startup === 'first') return 0;
     try {
+      // Bir martalik o'tish: endi sayt jiddiyroq uslubda ochiladi.
+      if (!localStorage.getItem('kayfiyat:start-v2')) {
+        localStorage.setItem('kayfiyat:start-v2', '1');
+        if (localStorage.getItem(STORE) === 'pastel') localStorage.removeItem(STORE);
+      }
       const saved = styles.findIndex(m => m.id === localStorage.getItem(STORE));
       if (saved >= 0) return saved;
     } catch (_) { /* yo'q */ }

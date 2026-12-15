@@ -6,12 +6,12 @@
  */
 
 :root {
-  --bg: #ffe4ec;
-  --ink: #5a3d4a;
-  --accent: #e0507f;
-  --head: 'Pacifico', cursive;
-  --body: 'Quicksand', system-ui, sans-serif;
-  --radius: 40px;
+  --bg: #2b211b;
+  --ink: #ecdcc0;
+  --accent: #d9a54a;
+  --head: 'Cormorant Garamond', serif;
+  --body: 'Cormorant Garamond', serif;
+  --radius: 4px;
   --case: none;
   --head-style: normal;
   --quote-style: normal;

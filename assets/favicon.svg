@@ -1,15 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd1e3"/>
-      <stop offset="1" stop-color="#fff3dc"/>
+      <stop offset="0" stop-color="#140f0d"/>
+      <stop offset="1" stop-color="#4a3526"/>
     </linearGradient>
-    <clipPath id="c"><rect width="64" height="64" rx="18"/></clipPath>
+    <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
   </defs>
   <g clip-path="url(#c)">
     <rect width="64" height="64" fill="url(#s)"/>
-    <circle cx="42" cy="24" r="11" fill="#fffaf3"/>
-    <path d="M0 46 Q16 36 32 44 T64 40 V64 H0Z" fill="#ffbfd4"/>
-    <path d="M0 54 Q20 46 40 54 T64 52 V64 H0Z" fill="#e0507f"/>
+    <circle cx="20" cy="18" r="7" fill="#e9d3a3"/>
+    <path d="M38 64V30h4v-8l4-6 4 6v8h4v34Z" fill="#0d0907"/>
+    <rect x="44.5" y="34" width="3" height="5" fill="#d9a54a"/>
+    <path d="M0 50h14v-8h8v8h10v14H0Z" fill="#160f0c"/>
+    <rect x="17" y="46" width="2.5" height="4" fill="#d9a54a"/>
   </g>
 </svg>
