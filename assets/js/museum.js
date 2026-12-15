@@ -1,6 +1,8 @@
 /*
  * Kayfiyat muzeyi — cheksiz katalog.
- * Manba: Cleveland Museum of Art Open Access API (faqat CC0, jamoat mulki).
+ * Manbalar:
+ *   - Wikimedia Commons: erkin litsenziyali fotolar (vayb zallari), muallif va litsenziya ko'rsatiladi;
+ *   - Cleveland Museum of Art Open Access: jamoat mulkidagi (CC0) klassik san'at.
  * Rasm yoki internet bo'lmasa, ramka ichiga antistress o'yinchoq (toys.js) osiladi.
  */
 (function (K) {
@@ -10,6 +12,7 @@
   const root = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const API = 'https://openaccess-api.clevelandart.org/api/artworks/';
+  const COMMONS = 'https://commons.wikimedia.org/w/api.php';
   const FIELDS = 'id,title,creation_date,creators,technique,type,culture,url,images,department';
   const BATCH = 18;
   const TIMEOUT = 12000;
@@ -20,8 +23,8 @@
 
   /* ---------- Devor va chiroqlar ---------- */
   const WALLS = [
-    ['bordo', 'Bordo', '#5b2229', 'dark'], ['zumrad', 'Zumrad', '#1e4a3c', 'dark'], ['tun', "Tungi ko'k", '#1d2a44', 'dark'],
-    ['antrasit', 'Antrasit', '#26272b', 'dark'], ['qum', 'Qum', '#c9b18f', 'light'], ['oq', 'Oq galereya', '#eceae4', 'light']
+    ['antrasit', 'Antrasit', '#2a2b30', 'dark'], ['grafit', 'Grafit', '#3a3c42', 'dark'], ['tun', "Tungi ko'k", '#1d2a44', 'dark'],
+    ['zumrad', 'Zumrad', '#1e4a3c', 'dark'], ['bordo', 'Bordo', '#5b2229', 'dark'], ['qum', 'Qum', '#c9b18f', 'light'], ['oq', 'Oq galereya', '#eceae4', 'light']
   ];
   function setWall(id) {
     const w = WALLS.find(x => x[0] === id) || WALLS[0];
@@ -29,11 +32,11 @@
     root.dataset.wallTone = w[3];
     document.querySelector('meta[name="theme-color"]').setAttribute('content', w[2]);
     $('walls').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.w === w[0])));
-    store.set('wall', w[0]);
+    store.set('wall2', w[0]);
   }
   $('walls').innerHTML = WALLS.map(([id, name, c]) => `<button type="button" data-w="${id}" style="--w:${c}" aria-label="${name} devor" title="${name}"></button>`).join('');
   $('walls').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setWall(b.dataset.w); });
-  setWall(store.get('wall', 'bordo'));
+  setWall(store.get('wall2', 'antrasit'));
 
   function setLights(off) {
     document.body.classList.toggle('lights-off', off);
@@ -44,16 +47,45 @@
   $('lights').addEventListener('click', () => { setLights(!document.body.classList.contains('lights-off')); if (K.Sound) K.Sound.fx('click'); });
   setLights(store.get('lights-off', false));
 
-  /* ---------- Zallar (bo'limlar) ---------- */
+  /* ---------- Zallar ---------- */
+  // Har bir zal bir nechta qidiruvdan iborat: c: — Wikimedia Commons, m: — Cleveland muzeyi.
+  // QI = Commons'dagi "Quality images" (sifati tekshirilgan fotolar).
+  const QI = ' incategory:Quality_images';
   const HALLS = [
-    ['', 'Barcha zallar'], ['landscape', 'Manzara'], ['sea', 'Dengiz'], ['flowers', 'Gullar'], ['portrait', 'Portret'],
-    ['animal', 'Hayvonlar'], ['bird', 'Qushlar'], ['city', 'Shahar'], ['night', 'Tun'], ['mountain', "Tog'lar"],
-    ['river', 'Daryo'], ['japan', 'Yaponiya'], ['myth', 'Afsonalar'], ['still life', 'Natyurmort'], ['garden', "Bog'"]
+    { id: 'vayb', name: 'Hammasi', group: 'Vayb' },
+    { id: 'sssr', name: 'SSSR uylari', group: 'Vayb', feeds: ['c:Khrushchyovka', 'c:Soviet apartment block', 'c:панельный дом микрорайон', 'c:хрущёвка', 'c:Soviet modernism architecture', 'c:Soviet mosaic facade', 'c:microdistrict' + QI, 'c:Brezhnevka'] },
+    { id: 'atmo', name: 'Atmosferali joylar', group: 'Vayb', feeds: ['c:fog forest' + QI, 'c:misty mountains' + QI, 'c:foggy street', 'c:rainy street night', 'c:mist lake' + QI, 'c:fog bridge' + QI] },
+    { id: 'manzara', name: 'Vaybli manzaralar', group: 'Vayb', feeds: ['c:golden hour city' + QI, 'c:sunset skyline' + QI, 'c:night city panorama' + QI, 'c:city lights night' + QI, 'c:blue hour' + QI] },
+    { id: 'neon', name: 'Neon tun', group: 'Vayb', feeds: ['c:neon night street' + QI, 'c:neon signs' + QI, 'c:Shinjuku night', 'c:Hong Kong neon', 'c:night market lights' + QI] },
+    { id: 'y2k', name: 'Y2K', group: 'Vayb', feeds: ['c:iMac G3', 'c:Nokia 3310', 'c:Tamagotchi', 'c:Discman', 'c:Game Boy Color', 'c:PlayStation 1 console', 'c:translucent electronics', 'c:flip phone', 'c:CRT monitor'] },
+    { id: '80s', name: '80-lar', group: 'Vayb', feeds: ['c:Sony Walkman', 'c:compact cassette', 'c:VHS cassette', 'c:arcade cabinet', 'c:boombox', 'c:Commodore 64', 'c:Casio digital watch', 'c:neon sign retro'] },
+    { id: 'liminal', name: 'Liminal joylar', group: 'Vayb', feeds: ['c:empty corridor', 'c:empty swimming pool', 'c:abandoned shopping mall', 'c:empty parking garage', 'c:empty hallway', 'c:abandoned building interior' + QI] },
+    { id: 'metro', name: 'Metro', group: 'Vayb', feeds: ['c:Moscow Metro station' + QI, 'c:Tashkent metro station', 'c:Saint Petersburg Metro station', 'c:Kyiv Metro station', 'c:Moscow Metro station'] },
+    { id: 'toshkent', name: 'Toshkent', group: 'Vayb', feeds: ['c:Tashkent' + QI, 'c:Tashkent Soviet modernism', 'c:Tashkent night', 'c:Hotel Uzbekistan Tashkent', 'c:Chorsu Bazaar', 'c:Tashkent metro'] },
+    { id: 'mashina', name: 'Retro mashinalar', group: 'Vayb', feeds: ['c:VAZ-2106', 'c:Lada 2107', 'c:GAZ-24 Volga', 'c:Moskvitch 412', 'c:ZAZ Zaporozhets', 'c:GAZ-21 Volga'] },
+    { id: 'qish', name: 'Qishki tun', group: 'Vayb', feeds: ['c:snow night street' + QI, 'c:winter night city', 'c:snowy forest' + QI, 'c:snow street lamp'] },
+    { id: 'yaponiya', name: "Yaponiya ko'chalari", group: 'Vayb', feeds: ['c:Tokyo alley night', 'c:Kyoto street' + QI, 'c:vending machine Japan night', 'c:Osaka street night', 'c:Tokyo street' + QI] },
+    { id: 'kutubxona', name: 'Kutubxonalar', group: 'Vayb', feeds: ['c:library interior' + QI, 'c:old library reading room', 'c:library hall' + QI] },
+    { id: 'klassika', name: "Barcha asarlar", group: 'Klassika', feeds: ['m:'] },
+    { id: 'k-manzara', name: 'Manzara', group: 'Klassika', feeds: ['m:landscape'] },
+    { id: 'k-dengiz', name: 'Dengiz', group: 'Klassika', feeds: ['m:sea'] },
+    { id: 'k-shahar', name: 'Shahar', group: 'Klassika', feeds: ['m:city'] },
+    { id: 'k-tun', name: 'Tun', group: 'Klassika', feeds: ['m:night'] },
+    { id: 'k-portret', name: 'Portret', group: 'Klassika', feeds: ['m:portrait'] },
+    { id: 'k-yaponiya', name: 'Yapon grafikasi', group: 'Klassika', feeds: ['m:japan'] }
   ];
-  $('chips').innerHTML = HALLS.map(([q, n]) => `<button type="button" data-q="${q}" aria-pressed="false">${n}</button>`).join('');
+  // "Hammasi" — barcha vayb zallari aralash.
+  HALLS[0].feeds = HALLS.filter(h => h.group === 'Vayb' && h.feeds).flatMap(h => h.feeds);
+  const hallById = id => HALLS.find(h => h.id === id);
+  let lastGroup = '';
+  $('chips').innerHTML = HALLS.map(h => {
+    const sep = h.group !== lastGroup ? `<span class="chip-sep">${h.group}</span>` : '';
+    lastGroup = h.group;
+    return sep + `<button type="button" data-h="${h.id}" aria-pressed="false">${h.name}</button>`;
+  }).join('');
 
   /* ---------- Holat ---------- */
-  let gen = 0, query = '', skip = 0, total = null, loading = false, offline = false, ids = new Set(), works = [], toyCount = 0, failStreak = 0;
+  let gen = 0, hallId = 'vayb', search = '', feeds = [], fi = 0, loading = false, offline = false, ids = new Set(), works = [], toyCount = 0, mTotal = 0;
   let cols = [], colCount = 0;
 
   /* ---------- Masonry ustunlar ---------- */
@@ -86,8 +118,8 @@
   const hash = s => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  function shell(seed, painting) {
-    const list = painting ? FRAMES_PAINT : FRAMES_PAPER, kind = list[seed % list.length];
+  function shell(seed, painting, photo) {
+    const list = painting ? FRAMES_PAINT : photo ? FRAMES_PHOTO : FRAMES_PAPER, kind = list[seed % list.length];
     const fig = document.createElement('figure');
     fig.className = 'exhibit f-' + kind + (painting ? ' no-mat' : '');
     fig.dataset.order = order++;
@@ -96,32 +128,55 @@
     return fig;
   }
 
-  function artistOf(a) {
-    const c = (a.creators || [])[0];
-    if (!c) return (a.culture || [])[0] || "Noma'lum muallif";
-    return String(c.description || '').replace(/\s*\(.*$/, '') || "Noma'lum muallif";
+  const FRAMES_PHOTO = ['black', 'white', 'silver', 'black', 'oak', 'walnut'];
+  const clip = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t; };
+  const strip = html => { const d = document.createElement('div'); d.innerHTML = String(html || ''); return d.textContent || ''; };
+
+  // Cleveland muzeyi yozuvi -> umumiy asar.
+  function fromMuseum(a) {
+    const img = a.images.web, c = (a.creators || [])[0];
+    return {
+      id: 'm' + a.id, src: img.url, hq: a.images.print && a.images.print.url, w: +img.width || 4, h: +img.height || 5,
+      title: a.title || 'Nomsiz asar', date: a.creation_date || '', technique: a.technique || a.type || '',
+      artist: c ? String(c.description || '').replace(/\s*\(.*$/, '') || "Noma'lum muallif" : (a.culture || [])[0] || "Noma'lum muallif",
+      painting: /painting/i.test(a.type || ''), url: a.url, source: 'Cleveland Museum of Art', license: 'CC0 — jamoat mulki',
+      rows: [['Turi', a.type], ['Madaniyat', (a.culture || [])[0]], ["Bo'lim", a.department]]
+    };
+  }
+  // Commons fayli -> umumiy asar (muallif va litsenziya majburiy ko'rsatiladi).
+  const BAD = /\b(map|karte|diagram|plan|scheme|schema|logo|flag|coat of arms|chart|graph|drawing|sketch|stamp|banknote|coin|poster|screenshot|svg|text|document)\b|схема|карта/i;
+  function fromCommons(pg) {
+    const ii = pg.imageinfo && pg.imageinfo[0];
+    if (!ii || !ii.thumburl || !/jpe?g|webp|tiff/i.test(ii.mime || '')) return null;
+    if (ii.width < 900 || ii.height < 560) return null;
+    const r = ii.width / ii.height;
+    if (r > 2.3 || r < 0.5 || BAD.test(pg.title)) return null;
+    const m = ii.extmetadata || {}, v = k => (m[k] && m[k].value) || '';
+    const title = pg.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/_/g, ' ')
+      .replace(/^\d{4}-\d{2}-\d{2}\s*|\(\d{6,}\)|\s\d{7,}\b|\(cropped\)|\b(IMG|DSC|DSCF|P)[_ -]?\d+\b|\s\d{1,4}$/gi, '').replace(/\s*[-–,]\s*$/, '');
+    const year = (strip(v('DateTimeOriginal')).match(/\b(1[89]\d\d|20\d\d)\b/) || [])[0] || '';
+    return {
+      id: 'c' + pg.pageid, src: ii.thumburl, hq: ii.thumburl.replace(/\/\d+px-/, '/1800px-'), w: ii.thumbwidth || ii.width, h: ii.thumbheight || ii.height,
+      title: clip(title, 70) || 'Nomsiz surat', artist: clip(strip(v('Artist')), 48) || 'Commons muallifi', date: year,
+      technique: v('LicenseShortName') || 'Erkin litsenziya', painting: false, photo: true,
+      url: ii.descriptionurl, source: 'Wikimedia Commons', license: v('LicenseShortName') || 'Erkin litsenziya', rows: []
+    };
   }
 
-  function makeWork(a) {
-    const img = a.images && a.images.web;
-    const painting = /painting/i.test(a.type || '');
-    const w = {
-      id: a.id, title: a.title || 'Nomsiz asar', artist: artistOf(a), date: a.creation_date || '', technique: a.technique || '',
-      type: a.type || '', culture: (a.culture || [])[0] || '', dept: a.department || '', url: a.url,
-      src: img.url, hq: a.images.print && a.images.print.url, w: +img.width || 4, h: +img.height || 5, painting, n: works.length
-    };
+  function makeWork(w) {
+    w.n = works.length;
     works.push(w);
-    const fig = shell(hash(a.id), painting);
+    const fig = shell(hash(w.id), w.painting, w.photo);
     const frame = fig.querySelector('.frame'), canvas = fig.querySelector('.canvas');
     canvas.style.aspectRatio = w.w + ' / ' + w.h;
     canvas.classList.add('loading');
-    if (painting) canvas.classList.add('weave');
+    if (w.painting) canvas.classList.add('weave');
     frame.classList.add('clickable');
     frame.tabIndex = 0;
     frame.setAttribute('role', 'button');
     frame.setAttribute('aria-label', `${w.title} — ${w.artist}. Kattalashtirish`);
     frame.dataset.n = w.n;
-    fig.querySelector('.plaque').innerHTML = `<b>${esc(w.title)}</b><span>${esc(w.artist)}${w.date ? ', ' + esc(w.date) : ''}</span><small>${esc(w.technique || w.type)}</small>`;
+    fig.querySelector('.plaque').innerHTML = `<b>${esc(w.title)}</b><span>${esc(w.artist)}${w.date ? ', ' + esc(w.date) : ''}</span><small>${esc(w.technique)}</small>`;
     imgObs.observe(fig);
     fig._work = w;
     return fig;
@@ -174,18 +229,46 @@
   }, { rootMargin: '900px 0px' });
 
   /* ---------- Katalogdan olish ---------- */
-  async function api(params) {
+  async function getJSON(url) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), TIMEOUT);
     try {
-      const r = await fetch(API + '?' + new URLSearchParams(params), { signal: ctl.signal });
+      const r = await fetch(url, { signal: ctl.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return await r.json();
     } finally { clearTimeout(t); }
   }
-  function baseParams(extra) {
-    const p = { cc0: '1', has_image: '1', fields: FIELDS };
-    if (query) p.q = query;
-    return Object.assign(p, extra);
+  const mParams = (q, extra) => new URLSearchParams(Object.assign({ cc0: '1', has_image: '1', fields: FIELDS }, q ? { q } : {}, extra));
+
+  // Bitta qidiruvdan keyingi sahifani olib keladi.
+  async function pull(f) {
+    if (f.src === 'm') {
+      if (f.off === null) {
+        // Bosh zalda katalogning tasodifiy joyidan boshlanadi.
+        const head = await getJSON(API + '?' + mParams(f.q, { limit: '1' }));
+        f.total = head.info.total;
+        f.off = f.q ? 0 : Math.floor(Math.random() * Math.max(1, f.total - 400));
+      }
+      const j = await getJSON(API + '?' + mParams(f.q, { limit: String(BATCH), skip: String(f.off) }));
+      f.total = j.info.total;
+      f.off += BATCH;
+      if (f.off >= f.total) f.done = true;
+      return (j.data || []).filter(a => a.images && a.images.web).map(fromMuseum);
+    }
+    const j = await getJSON(COMMONS + '?' + new URLSearchParams({
+      action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: 'filetype:bitmap ' + f.q, gsrnamespace: '6',
+      gsrlimit: '24', gsroffset: String(f.off || 0), prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '900',
+      iiextmetadatafilter: 'Artist|LicenseShortName|DateTimeOriginal'
+    }));
+    if (j.continue && j.continue.gsroffset) f.off = j.continue.gsroffset; else f.done = true;
+    const pages = Object.values((j.query && j.query.pages) || {}).sort((a, b) => a.index - b.index);
+    return pages.map(fromCommons).filter(Boolean);
+  }
+
+  function makeFeeds(list) {
+    const fs = list.map(x => ({ src: x[0], q: x.slice(2), off: x[0] === 'm' ? null : 0, done: false, total: 0, buf: [] }));
+    // Aralash zallarda tartib har safar boshqacha bo'ladi.
+    for (let i = fs.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [fs[i], fs[k]] = [fs[k], fs[i]]; }
+    return fs;
   }
 
   async function loadMore() {
@@ -196,33 +279,34 @@
     $('loader').hidden = false;
     try {
       if (offline || !navigator.onLine) throw new Error('offline');
-      // "Barcha zallar"da har safar katalogning tasodifiy joyidan boshlanadi.
-      if (total === null && !query) {
-        const head = await api(baseParams({ limit: '1', skip: '0' }));
-        if (my !== gen) return;
-        total = head.info.total;
-        skip = Math.floor(Math.random() * Math.max(1, total - 400));
-      }
-      const j = await api(baseParams({ limit: String(BATCH), skip: String(skip) }));
-      if (my !== gen) return;
-      total = j.info.total;
-      skip += BATCH;
-      failStreak = 0;
-      const fresh = (j.data || []).filter(a => a.images && a.images.web && !ids.has(a.id));
-      fresh.forEach(a => { ids.add(a.id); place(makeWork(a)); });
-      // Zal tugasa: "Barcha zallar" boshiga qaytadi, boshqalari keyingi zalga o'tadi.
-      if (skip >= total) {
-        if (!query) skip = 0;
-        else {
-          const i = HALLS.findIndex(h => h[0] === query), next = HALLS[(i + 1) % HALLS.length] || HALLS[1];
-          if (i >= 0) { query = next[0]; skip = 0; total = null; $('hall-title').textContent = next[1] + ' (davomi)'; markChip(); }
-          else { query = ''; skip = 0; total = null; }
+      let got = 0, tries = 0;
+      // Har qidiruvdan bir martada bir nechta surat olinadi, shunda mavzular aralashib turadi.
+      const take = feeds.length > 1 ? (feeds.length > 10 ? 4 : 6) : BATCH;
+      while (got < 14 && tries < 6) {
+        const open = feeds.filter(f => !f.done || f.buf.length);
+        if (!open.length) break;
+        const f = open[fi++ % open.length];
+        if (!f.buf.length) {
+          tries++;
+          f.buf = await pull(f);
+          if (my !== gen) return;
+          if (f.src === 'm') mTotal = f.total;
         }
+        f.buf.splice(0, take).forEach(w => { if (ids.has(w.id)) return; ids.add(w.id); place(makeWork(w)); got++; });
+      }
+      // Zal tugasa: shu guruhdagi keyingi zal davom etadi.
+      if (!feeds.some(f => !f.done || f.buf.length)) {
+        const h = hallById(hallId);
+        const same = HALLS.filter(x => h && x.group === h.group && x.feeds);
+        const next = same[(same.indexOf(h) + 1) % same.length] || HALLS[0];
+        hallId = next.id;
+        feeds = makeFeeds(next.feeds);
+        $('hall-title').textContent = next.name + ' (davomi)';
+        markChip();
       }
       setOffline(false);
     } catch (err) {
       if (my !== gen) return;
-      failStreak++;
       setOffline(true);
       for (let i = 0; i < 8; i++) place(makeToy());
     } finally {
@@ -248,26 +332,32 @@
 
   const num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   function updateStat() {
+    const h = hallById(hallId);
     $('stat').textContent = `${num(works.length)} ta asar osildi` + (toyCount ? ` · ${toyCount} ta o'yinchoq` : '') +
-      (total ? ` · katalogda ${num(total)} ta` : '');
+      (h && h.group === 'Klassika' && mTotal ? ` · katalogda ${num(mTotal)} ta` : '');
   }
 
   /* ---------- Zal almashtirish va qidiruv ---------- */
   function markChip() {
-    $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === query)));
+    $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(!search && b.dataset.h === hallId)));
+    const on = $('chips').querySelector('[aria-pressed="true"]');
+    if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
-  function reset(q, title) {
-    query = q.trim();
+  // Zalni yoki qidiruvni boshidan ochadi.
+  function reset(h, q) {
+    search = (q || '').trim();
+    const hall = hallById(h) || HALLS[0];
+    hallId = search ? '' : hall.id;
+    feeds = makeFeeds(search ? ['c:' + search, 'm:' + search] : hall.feeds);
     gen++;
     loading = false;
-    skip = 0; total = null; ids = new Set(); works = []; toyCount = 0; order = 0;
+    fi = 0; mTotal = 0; ids = new Set(); works = []; toyCount = 0; order = 0;
     colCount = 0;
     $('hall').innerHTML = '';
     buildCols();
-    const hall = HALLS.find(h => h[0] === query);
-    $('hall-title').textContent = title || (hall ? hall[1] : `«${query}» bo'yicha`);
+    $('hall-title').textContent = search ? `«${search}» bo'yicha` : (hall.group === 'Klassika' ? 'Klassika: ' + hall.name : hall.name === 'Hammasi' ? 'Barcha vayblar' : hall.name);
     markChip();
-    history.replaceState(null, '', query ? '#q=' + encodeURIComponent(query) : location.pathname + location.search);
+    history.replaceState(null, '', search ? '#q=' + encodeURIComponent(search) : '#h=' + hall.id);
     setOffline(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
     loadMore();
@@ -276,11 +366,12 @@
     const b = e.target.closest('button');
     if (!b) return;
     $('q').value = '';
-    reset(b.dataset.q);
+    reset(b.dataset.h);
   });
   let qt = 0;
-  $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => reset(e.target.value), 700); });
-  $('q').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(qt); reset(e.target.value); } });
+  const doSearch = v => v.trim() ? reset('', v) : reset(hallId || 'vayb');
+  $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => doSearch(e.target.value), 700); });
+  $('q').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(qt); doSearch(e.target.value); } });
 
   /* ---------- Katta ko'rinish ---------- */
   const lb = $('lb');
@@ -288,7 +379,7 @@
   function openLb(n) {
     if (!works.length) return;
     cur = (n + works.length) % works.length;
-    const w = works[cur], fig = shell(hash(w.id), w.painting);
+    const w = works[cur], fig = shell(hash(w.id), w.painting, w.photo);
     fig.querySelector('.plaque').remove();
     const canvas = fig.querySelector('.canvas');
     if (w.painting) canvas.classList.add('weave');
@@ -307,12 +398,13 @@
       img.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
     });
 
-    const hall = HALLS.find(h => h[0] === query);
-    $('lb-kick').textContent = `${hall ? hall[1] : 'Qidiruv'} · №${cur + 1}`;
+    const hall = hallById(hallId);
+    $('lb-kick').textContent = `${hall ? hall.name : 'Qidiruv'} · №${cur + 1}`;
     $('lb-title').textContent = w.title;
-    const rows = [['Muallif', w.artist], ['Sana', w.date], ['Texnika', w.technique], ['Turi', w.type], ['Madaniyat', w.culture], ["Bo'lim", w.dept], ['Litsenziya', 'CC0 — jamoat mulki'], ['Manba', 'Cleveland Museum of Art']];
+    const rows = [['Muallif', w.artist], ['Sana', w.date], ...(w.photo ? [] : [['Texnika', w.technique]]), ...w.rows, ['Litsenziya', w.license], ['Manba', w.source]];
     $('lb-meta').innerHTML = rows.filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
-    $('lb-source').href = w.url || 'https://www.clevelandart.org/art';
+    $('lb-source').href = w.url || 'https://commons.wikimedia.org/';
+    $('lb-source').textContent = w.photo ? 'Commons sahifasi' : 'Muzey sahifasi';
     $('lb-hq').hidden = !w.hq;
     $('lb-hq').textContent = 'Yuqori sifat';
     $('lb-hq').disabled = false;
@@ -361,7 +453,8 @@
   /* ---------- Boshlash ---------- */
   $('year').textContent = new Date().getFullYear();
   buildCols();
-  const fromHash = decodeURIComponent((location.hash.match(/q=([^&]*)/) || [])[1] || '');
-  if (fromHash) $('q').value = HALLS.some(h => h[0] === fromHash) ? '' : fromHash;
-  reset(fromHash);
+  const hq = decodeURIComponent((location.hash.match(/q=([^&]*)/) || [])[1] || '');
+  const hh = (location.hash.match(/h=([\w-]+)/) || [])[1] || 'vayb';
+  if (hq) $('q').value = hq;
+  reset(hh, hq);
 })(window.Kayfiyat = window.Kayfiyat || {});

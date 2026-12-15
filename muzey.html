@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kayfiyat muzeyi — cheksiz san'at galereyasi</title>
-  <meta name="description" content="Kayfiyat muzeyi: jamoat mulkidagi (CC0) minglab san'at asarlari realistik ramkalarda, muzey devorida. Internet bo'lmasa, rasmlar o'rnida antistress o'yinchoqlar chiqadi.">
-  <meta name="theme-color" content="#5b2229">
+  <meta name="description" content="Kayfiyat muzeyi: SSSR uylari, neon tunlar, Y2K, 80-lar va klassik san'at — erkin litsenziyali suratlar realistik ramkalarda, muzey devorida. Internet bo'lmasa, rasmlar o'rnida antistress o'yinchoqlar chiqadi.">
+  <meta name="theme-color" content="#2a2b30">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://commons.wikimedia.org">
+  <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="preconnect" href="https://openaccess-api.clevelandart.org">
   <link rel="preconnect" href="https://openaccess-cdn.clevelandart.org">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
@@ -20,7 +22,7 @@
     <h1 class="m-title"><small>Kayfiyat</small>Muzey</h1>
     <label class="m-search">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 2a6.5 6.5 0 0 1 5.2 10.4l4 4-1.4 1.4-4-4A6.5 6.5 0 1 1 8.5 2zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg>
-      <input type="search" id="q" placeholder="Qidirish: sea, flowers, Monet…" aria-label="Asarlarni qidirish (inglizcha)" enterkeyhint="search">
+      <input type="search" id="q" placeholder="Qidirish: Soviet, neon, Tokyo, Monet…" aria-label="Asarlarni qidirish (inglizcha)" enterkeyhint="search">
     </label>
     <div class="m-tools">
       <div class="walls" id="walls" role="group" aria-label="Devor rangi"></div>
@@ -34,8 +36,8 @@
 
   <section class="m-intro">
     <div>
-      <h2 id="hall-title">Barcha zallar</h2>
-      <p>Jamoat mulkidagi (CC0) haqiqiy muzey asarlari: har biri ramkada, chiroq ostida. Pastga aylantirgan sari yangi asarlar osilib boradi — katalog cheksiz.</p>
+      <h2 id="hall-title">Barcha vayblar</h2>
+      <p>SSSR uylari, neon tunlar, Y2K, 80-lar, liminal joylar va klassik san'at — har bir surat ramkada, chiroq ostida. Pastga aylantirgan sari yangilari osilib boradi: katalog cheksiz.</p>
     </div>
     <p class="m-stat" id="stat" aria-live="polite"></p>
   </section>
@@ -53,7 +55,7 @@
 
   <footer class="m-foot">
     <span>© <span id="year">2026</span> Kayfiyat · @x3_stone. Muzey dizayni muallifga tegishli.</span>
-    <span>Rasmlar: <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">Cleveland Museum of Art Open Access</a> — CC0 (jamoat mulki).</span>
+    <span>Suratlar: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (erkin litsenziyalar, muallif har bir suratda ko'rsatilgan) va <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">Cleveland Museum of Art Open Access</a> (CC0).</span>
   </footer>
 
   <dialog class="lightbox" id="lb" aria-labelledby="lb-title">

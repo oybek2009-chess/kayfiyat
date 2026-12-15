@@ -3,7 +3,7 @@
  */
 
 :root {
-  --wall: #5b2229;
+  --wall: #2a2b30;
   --wall-ink: #f4ece0;
   --wall-soft: rgba(244, 236, 224, .68);
   --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
@@ -75,6 +75,8 @@ body.lights-off::before { opacity: .72; }
 .chips button { flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 600; opacity: .8;
   transition: background-color .3s, color .3s, opacity .3s; }
 .chips button:hover { opacity: 1; }
+.chip-sep { flex: none; align-self: center; padding: 0 4px 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--wall-soft); }
+.chip-sep:first-child { padding-left: 4px; }
 .chips button[aria-pressed="true"] { background: var(--wall-ink); color: var(--wall); opacity: 1; }
 
 /* ---------- Zal ---------- */
