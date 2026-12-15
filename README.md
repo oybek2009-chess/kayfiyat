@@ -21,6 +21,8 @@
 - **Qulf ekrani:** to'liq ekranli rejim — katta soat, o'zbekcha sana va iqtibos.
 - **Fon rasmlari:** har bir manzarani 1080×1920 (telefon) yoki 1920×1080 (kompyuter) PNG sifatida yuklab olish; rang ustiga bossangiz HEX kodi nusxalanadi.
 - **Mavzuli galereya:** 5 ta mavzu, jami 30 ta original asar; asarni bossangiz, katta jonli ko'rinishda ochiladi (← → bilan almashtirish, PNG yuklab olish).
+- **Muzey** (`muzey.html`): Pinterest'dagidek ustunli, lekin muzey devoriga o'xshagan cheksiz galereya. Asarlar 6 xil realistik ramkada (oltin, yong'oq, qora, oq, kumush, eman), paspartu, oyna aksi, rasm chirog'i va muzey yorlig'i bilan osilgan. Rasmlar [Cleveland Museum of Art Open Access](https://www.clevelandart.org/open-access) katalogidan olinadi: 40 mingdan ortiq jamoat mulkidagi (CC0) asar. 15 ta zal, qidiruv, devor ranglari, zal chiroqlari va kattalashtiriladigan ko'rinish bor.
+- **404 va antistress o'yinchoq:** internet yo'q bo'lsa yoki rasm yuklanmasa, "404" chiqadi va rasm o'rnida antistress multi-tool osiladi: tugmalar, kalit, pop-it, spinner, joystik, slayder, g'ildirak, dastak. Internet qaytsa, katalog o'zi davom etadi. Topilmagan sahifalar uchun `404.html` ham shunday.
 - **Sozlamalar paneli** (<kbd>,</kbd>): 12 bo'limda 66 ta sozlama, 6 ta tayyor to'plam, eksport va import; hammasi brauzerda saqlanadi.
 - **Sevimlilar, filtr ("Yorug'" / "Tungi"), avto-almashish** (har 9 soniyada) va oxirgi uslubni eslab qolish; har bir uslub uchun havola (`index.html#sakura`).
 - **Boshqaruv:** <kbd>←</kbd> <kbd>→</kbd> almashtirish, <kbd>R</kbd> tasodifiy, <kbd>P</kbd> pauza, <kbd>S</kbd> tovush, <kbd>A</kbd> avto, <kbd>F</kbd> sevimli, <kbd>Z</kbd> qulf ekrani.
@@ -76,9 +78,12 @@ Detallar `far`, `mid`, `near` qatlamlariga qo'yiladi (masalan `house`, `balloon`
 ```
 kayfiyat/
 ├── index.html            Sahifa tuzilishi
+├── muzey.html            Cheksiz muzey galereyasi
+├── 404.html              Topilmagan sahifa (o'yinchoq bilan)
 ├── assets/
 │   ├── favicon.svg       Sayt belgisi
 │   ├── css/style.css     Dizayn va harakatlar
+│   ├── css/museum.css    Muzey: devor, ramkalar, o'yinchoq
 │   └── js/
 │       ├── themes.js     Barcha uslublar ro'yxati
 │       ├── scene.js      SVG manzara chizuvchi
@@ -86,6 +91,8 @@ kayfiyat/
 │       ├── playground.js Liquid Glass o'yingohi
 │       ├── gallery.js    Mavzuli galereya, fon atmosferasi, aloqa
 │       ├── settings.js   Sozlamalar paneli
+│       ├── toys.js       Antistress multi-tool o'yinchoq
+│       ├── museum.js     Muzey katalogi (cheksiz, CC0)
 │       └── app.js        Sahifa mantiqi
 ├── LICENSE
 └── README.md

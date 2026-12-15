@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz" data-wall-tone="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayfiyat muzeyi — cheksiz san'at galereyasi</title>
+  <meta name="description" content="Kayfiyat muzeyi: jamoat mulkidagi (CC0) minglab san'at asarlari realistik ramkalarda, muzey devorida. Internet bo'lmasa, rasmlar o'rnida antistress o'yinchoqlar chiqadi.">
+  <meta name="theme-color" content="#5b2229">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://openaccess-api.clevelandart.org">
+  <link rel="preconnect" href="https://openaccess-cdn.clevelandart.org">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/museum.css">
+</head>
+<body class="museum">
+  <header class="m-top">
+    <a class="m-back" href="./">← Kayfiyat</a>
+    <h1 class="m-title"><small>Kayfiyat</small>Muzey</h1>
+    <label class="m-search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 2a6.5 6.5 0 0 1 5.2 10.4l4 4-1.4 1.4-4-4A6.5 6.5 0 1 1 8.5 2zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg>
+      <input type="search" id="q" placeholder="Qidirish: sea, flowers, Monet…" aria-label="Asarlarni qidirish (inglizcha)" enterkeyhint="search">
+    </label>
+    <div class="m-tools">
+      <div class="walls" id="walls" role="group" aria-label="Devor rangi"></div>
+      <button class="m-btn" id="lights" type="button" aria-pressed="false" title="Zal chiroqlari">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a6 6 0 0 1 3.5 10.9V15h-7v-2.1A6 6 0 0 1 10 2zm-2.5 14h5v1.2c0 .5-.4.8-.8.8H8.3a.8.8 0 0 1-.8-.8z"/></svg>
+        <span>Chiroqlar</span>
+      </button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Bo'limlar"></nav>
+  </header>
+
+  <section class="m-intro">
+    <div>
+      <h2 id="hall-title">Barcha zallar</h2>
+      <p>Jamoat mulkidagi (CC0) haqiqiy muzey asarlari: har biri ramkada, chiroq ostida. Pastga aylantirgan sari yangi asarlar osilib boradi — katalog cheksiz.</p>
+    </div>
+    <p class="m-stat" id="stat" aria-live="polite"></p>
+  </section>
+
+  <section class="offline" id="offline" role="status" hidden>
+    <span class="code">404</span>
+    <h3>Rasmlar yetib kelmadi</h3>
+    <p>Internet yo'q yoki muzey serveri javob bermadi. Ramkalar bo'sh qolmasin: rasmlar o'rnida antistress o'yinchoqlar osildi. Bosing, buring, suring.</p>
+    <button class="m-btn" id="retry" type="button">Qayta urinish</button>
+  </section>
+
+  <main class="hall" id="hall" aria-label="Asarlar"></main>
+  <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+  <div class="loader" id="loader"><i></i><i></i><i></i><span>Yangi asarlar osilmoqda…</span></div>
+
+  <footer class="m-foot">
+    <span>© <span id="year">2026</span> Kayfiyat · @x3_stone. Muzey dizayni muallifga tegishli.</span>
+    <span>Rasmlar: <a href="https://www.clevelandart.org/open-access" target="_blank" rel="noopener">Cleveland Museum of Art Open Access</a> — CC0 (jamoat mulki).</span>
+  </footer>
+
+  <dialog class="lightbox" id="lb" aria-labelledby="lb-title">
+    <div class="lb-stage" id="lb-stage">
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Oldingi asar"><svg viewBox="0 0 20 20"><path d="M12.5 3.5 6 10l6.5 6.5 1.4-1.4L8.8 10l5.1-5.1z"/></svg></button>
+      <div id="lb-frame"></div>
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Keyingi asar"><svg viewBox="0 0 20 20"><path d="M7.5 3.5 14 10l-6.5 6.5-1.4-1.4 5.1-5.1-5.1-5.1z"/></svg></button>
+    </div>
+    <aside class="lb-info">
+      <p class="kick" id="lb-kick"></p>
+      <h2 id="lb-title"></h2>
+      <dl id="lb-meta"></dl>
+      <div class="lb-actions">
+        <a class="m-btn" id="lb-source" href="#" target="_blank" rel="noopener">Muzey sahifasi</a>
+        <button class="m-btn" id="lb-hq" type="button">Yuqori sifat</button>
+      </div>
+    </aside>
+    <button class="m-btn lb-close" id="lb-close" type="button" aria-label="Yopish">✕</button>
+  </dialog>
+
+  <script src="assets/js/themes.js"></script>
+  <script src="assets/js/sound.js"></script>
+  <script src="assets/js/toys.js"></script>
+  <script src="assets/js/museum.js"></script>
+</body>
+</html>

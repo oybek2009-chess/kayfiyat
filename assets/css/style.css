@@ -900,3 +900,6 @@ body.settings-open .settings { transform: none; visibility: visible; transition:
   animation: trail .75s ease-out forwards; }
 @keyframes trail { to { transform: translateY(14px) scale(0); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .atmo-layer svg, .atmo-glow { animation: none; } }
+
+/* Muzeyga havola. */
+.museum-link { margin-top: 16px; text-decoration: none; }

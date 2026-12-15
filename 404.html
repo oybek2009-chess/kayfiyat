@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uz" data-wall-tone="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — sahifa topilmadi · Kayfiyat</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#5b2229">
+  <!-- GitHub Pages'da 404 har qanday chuqurlikdagi manzilda ochiladi: fayllar loyiha ildizidan olinadi. -->
+  <script>
+    (function () {
+      var parts = location.pathname.split('/').filter(Boolean);
+      var base = location.hostname.endsWith('github.io') && parts.length ? '/' + parts[0] + '/' : '/';
+      if (location.protocol === 'file:') base = './';
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/css/museum.css">
+</head>
+<body class="museum">
+  <main class="nf">
+    <div>
+      <div class="code" aria-hidden="true">404</div>
+      <h1>Bu zal hali qurilmagan</h1>
+      <p>Siz qidirgan sahifa topilmadi. Lekin qo'l bo'sh qolmasin: mana antistress o'yinchoq. Bosing, buring, suring, keyin bosh sahifaga qayting.</p>
+      <figure class="exhibit f-gilt" id="toy-exhibit">
+        <span class="lamp" aria-hidden="true"></span>
+        <div class="frame"><span class="mould"><span class="mat"><span class="canvas toyed" id="toy-canvas" style="aspect-ratio:1/1"></span></span></span></div>
+        <figcaption class="plaque err"><b>Antistress vosita №404</b><span>Muzey ustaxonasi</span><small>404 · sahifa topilmadi · plastik, prujina, tugmalar</small></figcaption>
+      </figure>
+      <div class="row">
+        <a class="m-btn" href="./">← Bosh sahifa</a>
+        <a class="m-btn" href="muzey.html">Muzeyga kirish</a>
+        <button class="m-btn" id="another" type="button">Boshqa o'yinchoq</button>
+      </div>
+    </div>
+  </main>
+  <script src="assets/js/themes.js"></script>
+  <script src="assets/js/sound.js"></script>
+  <script src="assets/js/toys.js"></script>
+  <script>
+    (function (K) {
+      var seed = Math.floor(Math.random() * 1e6);
+      function put() { document.getElementById('toy-canvas').replaceChildren(K.Toy.create(seed++)); }
+      document.getElementById('another').addEventListener('click', put);
+      put();
+    })(window.Kayfiyat);
+  </script>
+</body>
+</html>
